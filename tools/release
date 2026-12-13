@@ -12,6 +12,7 @@
 set -euo pipefail
 
 repo_dir="$(dirname -- "$(dirname -- "$(readlink -f -- "$0")")")"
+packages_dir="$repo_dir/packages"
 release_repo="omakasui/omakasui-packages"
 
 # Build distro of package.yml -> "<archive product> <suite> <binary prefix>".
@@ -29,7 +30,7 @@ usage() {
 require_package() {
   local package="$1"
 
-  if [[ ! -f $repo_dir/$package/package.yml ]]; then
+  if [[ ! -f $packages_dir/$package/package.yml ]]; then
     echo "unknown package: $package" >&2
     exit 1
   fi
@@ -38,7 +39,7 @@ require_package() {
 changelog_field() {
   local package="$1" field="$2"
 
-  dpkg-parsechangelog -l "$repo_dir/$package/debian/changelog" -S "$field"
+  dpkg-parsechangelog -l "$packages_dir/$package/debian/changelog" -S "$field"
 }
 
 # The version without its epoch: tags and file names cannot carry one.
@@ -54,7 +55,7 @@ tag_of() {
 }
 
 distros_of() {
-  yq '.distros[]' "$repo_dir/$1/package.yml"
+  yq '.distros[]' "$packages_dir/$1/package.yml"
 }
 
 # Binary packages of one product: the metapackage itself or <prefix>-*.
@@ -63,13 +64,13 @@ binaries_of() {
 
   awk -v prefix="$prefix" '
     $1 == "Package:" && ($2 == prefix || index($2, prefix "-") == 1) { print $2 }
-  ' "$repo_dir/$package/debian/control"
+  ' "$packages_dir/$package/debian/control"
 }
 
 cmd_pending() {
   local file package
 
-  for file in "$repo_dir"/*/package.yml; do
+  for file in "$packages_dir"/*/package.yml; do
     package="$(basename "$(dirname "$file")")"
 
     if ! git -C "$repo_dir" rev-parse -q --verify "refs/tags/$(tag_of "$package")" >/dev/null; then

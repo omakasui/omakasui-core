@@ -4,24 +4,24 @@ Omakasui's own packages, designed for the ecosystem.
 
 | Folder | Packages | What it is |
 | --- | --- | --- |
-| [`configs/`](configs/) | `omakub-configs`, `omadeb-configs` | Default configuration copied into home once, the shell defaults and the XDG layer |
-| [`settings/`](settings/) | `omakub`, `omadeb`, `omakub-settings`, `omadeb-settings`, transitional `-base` | Metapackages and the system settings as drop-ins |
-| [`docker/`](docker/) | `omakub-docker`, `omadeb-docker` | Docker daemon settings |
-| [`gnome/`](gnome/) | `omakub-gnome`, `omadeb-gnome` | Desktop module (provisional: dependencies only) |
-| [`gdm/`](gdm/) | `omakub-gdm`, `omadeb-gdm` | Login module (provisional: dependencies only) |
-| [`plymouth/`](plymouth/) | `omakub-plymouth`, `omadeb-plymouth` | Boot module (provisional: dependencies only) |
+| [`configs/`](packages/configs/) | `omakub-configs`, `omadeb-configs` | Default configuration copied into home once, the shell defaults and the XDG layer |
+| [`settings/`](packages/settings/) | `omakub`, `omadeb`, `omakub-settings`, `omadeb-settings`, transitional `-base` | Metapackages and the system settings as drop-ins |
+| [`docker/`](packages/docker/) | `omakub-docker`, `omadeb-docker` | Docker daemon settings |
+| [`gnome/`](packages/gnome/) | `omakub-gnome`, `omadeb-gnome` | Desktop module (provisional: dependencies only) |
+| [`gdm/`](packages/gdm/) | `omakub-gdm`, `omadeb-gdm` | Login module (provisional: dependencies only) |
+| [`plymouth/`](packages/plymouth/) | `omakub-plymouth`, `omadeb-plymouth` | Boot module (provisional: dependencies only) |
 
 Rules every package follows: [PACKAGING.md](PACKAGING.md).
 
 ## Build and test
 
 ```bash
-tools/lint configs                      # packaging rules
-configs/test/run.sh                     # unit tests, no extra software
-configs/test/container.sh trixie        # build, install and check against the real apps
+tools/lint configs                               # packaging rules
+packages/configs/test/run.sh                     # unit tests, no extra software
+packages/configs/test/container.sh trixie        # build, install and check against the real apps
 docker build --build-arg BASE_IMAGE=ubuntu:24.04 --build-arg SUITE=noble \
-  --output type=local,dest=out configs  # .deb files for one suite
-tools/check-deps noble out/*.deb        # every Depends and Recommends resolves on the suite
+  --output type=local,dest=out packages/configs  # .deb files for one suite
+tools/check-deps noble out/*.deb                 # every Depends and Recommends resolves on the suite
 ```
 
 CI runs the same steps for every changed package, on noble, resolute and trixie.

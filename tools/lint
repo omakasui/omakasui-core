@@ -8,6 +8,7 @@
 set -euo pipefail
 
 repo_dir="$(dirname -- "$(dirname -- "$(readlink -f -- "$0")")")"
+packages_dir="$repo_dir/packages"
 maintainer="Luca Pattocchio <omakasui@lucapattocchio.dev>"
 keyring_package="omakasui-core-archive-keyring"
 # Packages whose epoch is already published; nobody else gets one.
@@ -22,7 +23,7 @@ error() {
 package_dirs() {
   local file
 
-  for file in "$repo_dir"/*/package.yml; do
+  for file in "$packages_dir"/*/package.yml; do
     basename "$(dirname "$file")"
   done
 }
@@ -37,9 +38,9 @@ check_names() {
       continue
     fi
     error "$pkg" "binary package '$name' must be named omakub-X or omadeb-X (rule 1)"
-  done < <(awk '/^Package:/ {print $2}' "$repo_dir/$pkg/debian/control")
+  done < <(awk '/^Package:/ {print $2}' "$packages_dir/$pkg/debian/control")
 
-  if ! grep -qx "Source: omakasui-$pkg" "$repo_dir/$pkg/debian/control"; then
+  if ! grep -qx "Source: omakasui-$pkg" "$packages_dir/$pkg/debian/control"; then
     error "$pkg" "Source must be omakasui-$pkg (rule 1)"
   fi
 }
@@ -49,11 +50,11 @@ check_commands() {
   local pkg="$1"
   local command
 
-  if [[ ! -d $repo_dir/$pkg/bin ]]; then
+  if [[ ! -d $packages_dir/$pkg/bin ]]; then
     return
   fi
 
-  for command in "$repo_dir/$pkg"/bin/*; do
+  for command in "$packages_dir/$pkg"/bin/*; do
     if ! grep -q '^# omakub:summary=' "$command"; then
       error "$pkg" "${command#"$repo_dir"/} has no '# omakub:summary=' (rule 2)"
     fi
@@ -68,7 +69,7 @@ check_version() {
   local pkg="$1"
   local version
 
-  version="$(dpkg-parsechangelog -l "$repo_dir/$pkg/debian/changelog" -S Version)"
+  version="$(dpkg-parsechangelog -l "$packages_dir/$pkg/debian/changelog" -S Version)"
 
   if [[ $version == *:* && " $epoch_packages " != *" $pkg "* ]]; then
     error "$pkg" "version $version has an epoch (rule 3)"
@@ -82,7 +83,7 @@ check_version() {
 # Rule 4: layout, format, debhelper, maintainer.
 check_layout() {
   local pkg="$1"
-  local dir="$repo_dir/$pkg"
+  local dir="$packages_dir/$pkg"
   local file
 
   for file in debian/control debian/changelog debian/rules debian/copyright debian/source/format package.yml Dockerfile README.md; do
@@ -113,7 +114,7 @@ check_maintainer_scripts() {
   local pkg="$1"
   local script
 
-  for script in "$repo_dir/$pkg"/debian/*.{preinst,postinst,prerm,postrm} "$repo_dir/$pkg"/debian/{preinst,postinst,prerm,postrm}; do
+  for script in "$packages_dir/$pkg"/debian/*.{preinst,postinst,prerm,postrm} "$packages_dir/$pkg"/debian/{preinst,postinst,prerm,postrm}; do
     if [[ ! -f $script ]]; then
       continue
     fi
@@ -157,7 +158,7 @@ else
   fi
 
   for pkg in "${packages[@]}"; do
-    if [[ ! -f $repo_dir/$pkg/package.yml ]]; then
+    if [[ ! -f $packages_dir/$pkg/package.yml ]]; then
       error "$pkg" "not a package folder (no package.yml)"
       continue
     fi

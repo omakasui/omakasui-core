@@ -28,7 +28,7 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          all_packages="$(for file in */package.yml; do dirname "$file"; done)"
+          all_packages="$(for file in packages/*/package.yml; do basename "$(dirname "$file")"; done)"
 
           # A change to the shared tooling rebuilds everything; the product
           # comparison has its own workflow and builds nothing.
@@ -37,7 +37,7 @@ jobs:
             grep -qE '^(tools/|\.github/|PACKAGING\.md)'; then
             packages="$all_packages"
           else
-            packages="$(git diff --name-only "$BASE_SHA" HEAD | cut -d/ -f1 | sort -u | grep -Fxf <(echo "$all_packages") || true)"
+            packages="$(git diff --name-only "$BASE_SHA" HEAD | grep "^packages/" | cut -d/ -f2 | sort -u | grep -Fxf <(echo "$all_packages") || true)"
           fi
 
           # Only main publishes: there an untagged version is built even when unchanged.
@@ -51,7 +51,7 @@ jobs:
           declare -A suite=([debian13]=trixie [ubuntu2404]=noble [ubuntu2604]=resolute)
           builds="[]"
           for package in $packages; do
-            for distro in $(yq '.distros[]' "$package/package.yml"); do
+            for distro in $(yq '.distros[]' "packages/$package/package.yml"); do
               builds="$(jq -c --arg p "$package" --arg i "${image[$distro]}" --arg s "${suite[$distro]}" \
                 '. + [{package: $p, image: $i, suite: $s}]' <<<"$builds")"
             done
@@ -79,11 +79,11 @@ jobs:
 
       - name: Shellcheck
         run: |
-          mapfile -t scripts < <(grep -rlE '^#!/bin/(ba)?sh' tools "${{ matrix.package }}" --include='*' || true)
+          mapfile -t scripts < <(grep -rlE '^#!/bin/(ba)?sh' tools "packages/${{ matrix.package }}" --include='*' || true)
           shellcheck -x "${scripts[@]}"
           # Shell layers sourced by bash have no shebang; inherited helpers are held to errors only.
-          if [[ -d ${{ matrix.package }}/share ]]; then
-            mapfile -t layers < <(find "${{ matrix.package }}/share" -path '*/bash/*' -type f)
+          if [[ -d packages/${{ matrix.package }}/share ]]; then
+            mapfile -t layers < <(find "packages/${{ matrix.package }}/share" -path '*/bash/*' -type f)
             if ((${#layers[@]} > 0)); then
               shellcheck -s bash -S error "${layers[@]}"
             fi
@@ -91,8 +91,8 @@ jobs:
 
       - name: Unit tests
         run: |
-          if [[ -x ${{ matrix.package }}/test/run.sh ]]; then
-            "${{ matrix.package }}/test/run.sh"
+          if [[ -x packages/${{ matrix.package }}/test/run.sh ]]; then
+            "packages/${{ matrix.package }}/test/run.sh"
           fi
 
   build:
@@ -113,7 +113,7 @@ jobs:
             --build-arg BASE_IMAGE="${{ matrix.image }}" \
             --build-arg SUITE="${{ matrix.suite }}" \
             --output "type=local,dest=out" \
-            "${{ matrix.package }}"
+            "packages/${{ matrix.package }}"
 
       - name: Lint built packages
         run: tools/lint --deb out/*.deb
@@ -123,8 +123,8 @@ jobs:
 
       - name: Support checks
         run: |
-          if [[ -x ${{ matrix.package }}/test/container.sh ]]; then
-            "${{ matrix.package }}/test/container.sh" "${{ matrix.suite }}"
+          if [[ -x packages/${{ matrix.package }}/test/container.sh ]]; then
+            "packages/${{ matrix.package }}/test/container.sh" "${{ matrix.suite }}"
           fi
 
       - uses: actions/upload-artifact@v7

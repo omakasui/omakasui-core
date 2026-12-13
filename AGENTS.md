@@ -22,9 +22,9 @@ Rules for coding agents working in this repo. [PACKAGING.md](PACKAGING.md) is th
 ```bash
 tools/lint
 shellcheck -x <changed scripts>
-<pkg>/test/run.sh
-<pkg>/test/container.sh <suite>   # when the package has it
-tools/check-deps <suite> <debs>   # after building, when Depends or Recommends change
+packages/<pkg>/test/run.sh
+packages/<pkg>/test/container.sh <suite>   # when the package has it
+tools/check-deps <suite> <debs>            # after building, when Depends or Recommends change
 ```
 
 ## Commits

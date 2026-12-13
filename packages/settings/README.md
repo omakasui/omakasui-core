@@ -42,5 +42,5 @@ Conffiles in `/etc`, because the programs read nothing else:
 ```bash
 test/run.sh                  # staged paths per product
 test/container.sh [suite]    # install, conffile with no prompt, snapd pin, purge
-../tools/check-deps <suite> <debs>   # every Depends and Recommends resolves
+../../tools/check-deps <suite> <debs>   # every Depends and Recommends resolves
 ```

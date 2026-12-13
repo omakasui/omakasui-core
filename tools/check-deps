@@ -42,7 +42,7 @@ fi
 repo_packages="$(awk '
   /^Package:/ { print $2 }
   /^Provides:/ { for (i = 2; i <= NF; i++) { gsub(",", "", $i); print $i } }
-' "$repo_dir"/*/debian/control | sort -u | tr '\n' ' ')"
+' "$repo_dir"/packages/*/debian/control | sort -u | tr '\n' ' ')"
 
 docker run --rm -i -v "$debs_dir:/debs:ro" -e SUITE="$suite" -e REPO_PACKAGES="$repo_packages" \
   "${IMAGE[$suite]}" bash <<'EOF'

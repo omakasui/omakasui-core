@@ -43,7 +43,7 @@ Commands live in `/usr/lib/<product>/bin/<product>-X`, the plugin folder that th
 ### 4. Package layout
 
 ```
-<pkg>/
+packages/<pkg>/
   bin/ lib/ share/ test/      sources
   debian/                     control, changelog, rules, copyright, source/format
   package.yml                 suites to build for
