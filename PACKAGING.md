@@ -1,10 +1,10 @@
 # Packaging
 
-How Omakasui builds its own packages for Omabuntu (`omakub`) and Omadeb (`omadeb`). This file is the contract every package in this repo follows. `tools/lint` checks rules 1 to 5. The reasoning behind each rule lives in the Omabuntu/Omadeb 2.0 technical sheet.
+How Omakasui builds its own packages for Omabuntu (`omakub`) and Omadeb (`omadeb`). What belongs in this repo is in [PRINCIPLES.md](PRINCIPLES.md); this file is the contract every package in it follows. `tools/lint` checks rules 1 to 5. The reasoning behind each rule lives in the Omabuntu/Omadeb 2.0 technical sheet.
 
 ## Direction
 
-- **The products become apt-based.** Over the 2.x series the product turns into packages plus a per-user first run, as Omarchy 4.x did. The git checkout stays only for the dev channel.
+- **The products become apt-based.** Over the 2.x series the product turns into packages plus a per-user first run. The git checkout stays only for the dev channel.
 - **The core does not depend on a desktop.** Modules sit on three separate axes: boot (`-plymouth`), login (`-gdm`) and desktop (`-gnome`, the default). Each is optional and replaceable. The core never calls gsettings, dconf, gdm or plymouth directly, and it works with no module installed.
 - **Omakase, never a cage.**
   - Users get the defaults once; from then on their files are theirs.
@@ -76,7 +76,7 @@ The distros of `package.yml` are those of [`archive.yml`](archive.yml), which ma
 
 ### 7. Defaults
 
-- **Dotfiles are copied once.** `<product>-config-seed` copies a default into home where the file is missing; the copy is then the user's, and updates never touch it. A default added later reaches existing installs through a product migration. The shell defaults are the exception, as in Omarchy: `~/.bashrc` sources them from the package, so updates improve them.
+- **Dotfiles are copied once.** `<product>-config-seed` copies a default into home where the file is missing; the copy is then the user's, and updates never touch it. A default added later reaches existing installs through a product migration. The shell defaults are the exception: `~/.bashrc` sources them from the package, so updates improve them.
 - **System-wide defaults go through XDG.** Default applications, user directories, the default terminal and desktop entries live in the `XDG_CONFIG_DIRS` and `XDG_DATA_DIRS` layer, which files in home override.
 - No other includes of package files from home, no environment generators: a home must keep working with the package removed (`~/.bashrc` skips the missing shell defaults).
 
@@ -98,12 +98,8 @@ The distros of `package.yml` are those of [`archive.yml`](archive.yml), which ma
 | `/usr/share/<product>*` | Product assets, branding included |
 | Standard paths | User data, such as web apps in `~/.local/share/applications/` |
 
-## Taking from Omarchy 4.x
-
-Patterns, not files. A pattern is rewritten natively for apt and systemd, with as few lines as possible, and only when it solves a documented risk. Omarchy commands depend on `omarchy-i18n`, the Quickshell shell, `omarchy-security-functions` and pacman, so none is imported as is.
-
 ## Bringing a package in
 
-1. Import the old repo's history into the package folder; nothing outside it changes.
+1. Copy the sources into the package folder, without the old repo's history; nothing outside it changes.
 2. Once the monorepo publishes the package, the old repo is **moving**: a last commit replaces its README with a notice (where it lives now, what stays valid there, such as packages already published), its GitHub description becomes "Moved to omakasui/omakasui-packages/<dir>", and open issues and pull requests are closed or moved.
 3. Once no build, workflow or installer uses it (grep omabuntu, omadeb and the workflows), the repo is **archived**.

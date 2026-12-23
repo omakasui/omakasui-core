@@ -1,6 +1,6 @@
 # Agents
 
-Rules for coding agents working in this repo. [PACKAGING.md](PACKAGING.md) is the contract for every package; read it first.
+Rules for coding agents working in this repo. Read first [PRINCIPLES.md](PRINCIPLES.md), what belongs here, and [PACKAGING.md](PACKAGING.md), the contract for every package.
 
 ## Never
 

@@ -11,6 +11,8 @@
 differ AGENTS.md
 differ default/omadeb-skill/SKILL.md
 differ README.md
+# The rules name the base distro, and only Omabuntu has Snap to remove.
+differ PRINCIPLES.md
 differ logo.svg
 differ logo.txt
 differ LICENSE

@@ -11,7 +11,7 @@ Omakasui's own packages, designed for the ecosystem.
 | [`gdm/`](packages/gdm/) | `omakub-gdm`, `omadeb-gdm` | Login module (provisional: dependencies only) |
 | [`plymouth/`](packages/plymouth/) | `omakub-plymouth`, `omadeb-plymouth` | Boot module (provisional: dependencies only) |
 
-Rules every package follows: [PACKAGING.md](PACKAGING.md).
+What belongs here: [PRINCIPLES.md](PRINCIPLES.md). Rules every package follows: [PACKAGING.md](PACKAGING.md).
 
 ## Build and test
 
