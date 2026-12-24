@@ -5,23 +5,21 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: resolute
 Components: main
-Date: Thu, 24 Dec 2026 10:18:11 +0000
-Description: Omabuntu packages
+Date: Thu, 24 Dec 2026 15:40:51 +0000
 Label: Omabuntu
 Origin: Omakasui
 Suite: resolute
 SHA256:
- 7d3d936c2d605e943583d20dd68d9adfefde1150112652d6da34c3a5754955c2              973 Release
- cc90a02a76e01188f2de438de03b9490dad5ae4433aecebc228dd12a830201ef            13971 main/binary-amd64/Packages
- e65436ad41430e11ee14e79eea6fdf380f4efc1cc41062774a04799a743b0315             4437 main/binary-amd64/Packages.gz
- 0b674baa37436bdf928818180ff8f72ad9a01fa348d5bab615a7e9ce36fbbb86             4288 main/binary-amd64/Packages.xz
- cc90a02a76e01188f2de438de03b9490dad5ae4433aecebc228dd12a830201ef            13971 main/binary-arm64/Packages
- e65436ad41430e11ee14e79eea6fdf380f4efc1cc41062774a04799a743b0315             4437 main/binary-arm64/Packages.gz
- 0b674baa37436bdf928818180ff8f72ad9a01fa348d5bab615a7e9ce36fbbb86             4288 main/binary-arm64/Packages.xz
+ 76268012e813f454b1c377b433e31c56a0be08ca3c912aefbf5e9fed4f243945            14200 main/binary-amd64/Packages
+ 0ac95288852a8c3afc12f7f96edaceebd356c854b17b9ef5fa90597f5a43f9d9             4559 main/binary-amd64/Packages.gz
+ 5921e7928804aa95260e9e5e2314f2d7ab61fa7634ff60fe366a851107f9e627             4396 main/binary-amd64/Packages.xz
+ 76268012e813f454b1c377b433e31c56a0be08ca3c912aefbf5e9fed4f243945            14200 main/binary-arm64/Packages
+ 0ac95288852a8c3afc12f7f96edaceebd356c854b17b9ef5fa90597f5a43f9d9             4559 main/binary-arm64/Packages.gz
+ 5921e7928804aa95260e9e5e2314f2d7ab61fa7634ff60fe366a851107f9e627             4396 main/binary-arm64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQQsMt+s59QvVUAxZknlP1HLTV4G3wUCayzxYwAKCRDlP1HLTV4G
-35j+AP93d2Mpt7swnbXsLVViKBEoeJi4PYVVpem5SN7e0c9aYgEAsw1qLZg1pShP
-B4FfPN7Wu3H6QaeTUlUM2zpU2amwmQI=
-=lRFC
+iHUEARYKAB0WIQQsMt+s59QvVUAxZknlP1HLTV4G3wUCay09AwAKCRDlP1HLTV4G
+36dcAP0Z0LicWGCYxUP6yRKQxc7s0+hFTv8zbwSIwO9sIM47QQEAwW2xgOeJE7yh
+tYnOto6BDI4iDrhhdxKkvOMhWbSpCwI=
+=mU+S
 -----END PGP SIGNATURE-----

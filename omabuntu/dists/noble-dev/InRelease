@@ -5,13 +5,11 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: noble-dev
 Components: main
-Date: Thu, 24 Dec 2026 10:18:11 +0000
-Description: Omabuntu packages
+Date: Thu, 24 Dec 2026 15:40:51 +0000
 Label: Omabuntu
 Origin: Omakasui
 Suite: noble-dev
 SHA256:
- 2f0b1800c63d3f9d96f320cdf148653765bee1ec0ccc083a04c16049ea1aa05b              975 Release
  30161876677416b418a2f508bd3f0396c58d1d9ec160e4d72d6fd41f91d609ad            15010 main/binary-amd64/Packages
  7f6d5460dafe1e5364316c3a2f646eaa7494f08140b3ef2e42e4d897b1b96f9e             4780 main/binary-amd64/Packages.gz
  e0d09242adaaaaed5b44aca5b122230ac017f05d052212968148de022e987c18             4608 main/binary-amd64/Packages.xz
@@ -20,8 +18,8 @@ SHA256:
  e0d09242adaaaaed5b44aca5b122230ac017f05d052212968148de022e987c18             4608 main/binary-arm64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQQsMt+s59QvVUAxZknlP1HLTV4G3wUCayzxYwAKCRDlP1HLTV4G
-31DSAQDf6NqZnuHIuMTgqVplRs3KR6u5pJoCGtYCvQAKU5p8ngD+MS6o2ig2lvZ0
-kc6RQJ91f4/y1brC7tqX+Z4coy/nMws=
-=aqV/
+iHUEARYKAB0WIQQsMt+s59QvVUAxZknlP1HLTV4G3wUCay09AwAKCRDlP1HLTV4G
+3zPvAP9Gnj0vUcSWojxdkpfiq5giUQiGMqGd6Y0Q1EwcgXTnjgD+LB4tGvRs8+of
+e1DYKuinNqApgZTL40fepLcCF4RZXwY=
+=eJ88
 -----END PGP SIGNATURE-----

@@ -41,16 +41,16 @@ SHA1: b0c125d288dbcd3bb61d532b0282e9d8e9c19007
 SHA256: 3d301ec503153641cdd78ee555d8b83ae1fae2760720ee9f265203e752ffa11e
 
 Package: omadeb-configs
-Version: 0.3.0+trixie
+Version: 0.4.0+trixie
 Architecture: all
 Source: omakasui-configs
 Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Installed-Size: 135
+Installed-Size: 149
 Recommends: bash-completion, xdg-user-dirs
 Section: misc
 Priority: optional
 Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-packages
+Homepage: https://github.com/omakasui/omakasui-core
 Description: Default configuration for Omadeb
  Defaults for the shell and the terminal and command-line apps of Omadeb,
  in /usr/share/omadeb-configs/home. omadeb-config-seed copies each one into
@@ -59,29 +59,34 @@ Description: Default configuration for Omadeb
  .
  Also an XDG layer with default applications, user directories, the default
  terminal and desktop entries, which files in home override.
-Filename: pool/omakasui-packages/configs/v0.3.0/omadeb-configs_0.3.0+trixie_all.deb
-Size: 35292
-MD5sum: de3c696161e6b11424f5db1344b022b8
-SHA1: 91934834622df743e7128b781a0b4718082c0f28
-SHA256: 01ca049036c9aa6607d68e4605da1c59daec1696863160e5aa4f1b1beef01bfe
+Filename: pool/configs/v0.4.0/omadeb-configs_0.4.0+trixie_all.deb
+Size: 37980
+MD5sum: 909a01b49134c84d2a7933849488a671
+SHA1: 07ca127e88d1916f580b2be9f34c55105ae83e3d
+SHA256: bbf6843189a5df7cd2e8a2b4b9b7693b6047b3b02fbfb575c47490fead341d39
 
 Package: omadeb-devtools
-Version: 0.0.3
+Version: 0.1.0+trixie
 Architecture: all
 Source: omakasui-devtools
-Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
-Installed-Size: 11
-Depends: omakasui-devtools (= 0.0.3)
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 59
+Depends: imagemagick, jq, python3-pil
+Recommends: bash-completion
+Replaces: omakasui-devtools
 Section: devel
 Priority: optional
-Homepage: https://github.com/omakasui/omakasui-devtools
-Description: Development tooling for Omadeb environments
- Provides the omadeb-devtools command.Not intended for end-user installation.
-Filename: pool/omakasui-devtools-0.0.3/omadeb-devtools_0.0.3-1+trixie_all.deb
-Size: 2368
-MD5sum: 1ab2d56be0f6197395a8de6ca5135c8b
-SHA1: 27c3ed4eb42030c363dfeef290c6b6713e915436
-SHA256: a6d8a96e4b77ed4ab1b44b18871fbc6dabdf41c6a56422a092478e9ebc09908e
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-core
+Description: Development tools for Omadeb
+ omadeb-devtools generates and formats the images of the themes: backgrounds,
+ logos, boot screens and previews. For who works on Omadeb, not for who uses
+ it.
+Filename: pool/devtools/v0.1.0/omadeb-devtools_0.1.0+trixie_all.deb
+Size: 11252
+MD5sum: 5675be74a0091492db3abf6b31cf0d64
+SHA1: 873758a52e7e9e2db25b8edd8c0cd53fec464d1d
+SHA256: 3dec8107ee7ce720b7937105446df12c62ac32e1ba56d5a458d0b4bc5a24dcad
 
 Package: omadeb-docker
 Version: 0.1.1+trixie
@@ -156,23 +161,24 @@ SHA1: f04f12f46ea8d8b748613361e23f7245973b07cf
 SHA256: 8a7b2f00948b39fe4963dd90619c9ead316d44f355fcf3a7f185594c5a56aa27
 
 Package: omadeb-nvim
-Version: 1:0.0.4
+Version: 1:0.1.0+trixie
 Architecture: all
 Source: omakasui-nvim
-Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
-Installed-Size: 12
-Depends: omakasui-nvim (= 1:0.0.4)
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 121945
+Depends: git, gum, nvim, xdg-utils
+Recommends: curl, unzip
 Section: editors
 Priority: optional
-Homepage: https://github.com/omakasui/omakasui-nvim
-Description: Pre-built LazyVim configuration for Omadeb
- Provides the omadeb-setup-nvim command, which activates the shared
- omakasui-nvim payload for the current user.
-Filename: pool/omakasui-nvim-0.0.4/omadeb-nvim_0.0.4-1+trixie_all.deb
-Size: 2920
-MD5sum: 98f011bd214bd9a40097687fecb44ef3
-SHA1: c5b45ff2938b3bc9a9477a7580b814e247d4b512
-SHA256: 50babcdb96572964d0c8973e12d9f756c30b9cc53663b753b909c17c6fe89236
+Homepage: https://github.com/omakasui/omakasui-core
+Description: Neovim setup for Omadeb, with LazyVim and its plugins
+ LazyVim with the Omadeb config and every plugin already downloaded.
+ omadeb-setup-nvim copies it into home; from then on the copy is the user's.
+Filename: pool/nvim/v0.1.0/omadeb-nvim_0.1.0+trixie_all.deb
+Size: 76134168
+MD5sum: 2c98cf034269c8d73c32ed8c0d2d202a
+SHA1: 19b8a936af62c837e321b20ffed1d25bea935f05
+SHA256: beacf47ee9322ba978832e383a65ca27ae10cfec603586aca68c09c6ac953ccc
 
 Package: omadeb-plymouth
 Version: 0.1.0+trixie
@@ -223,21 +229,24 @@ SHA1: 0e602e6f3bc56dcd14874d8ecf2cda3723cf4b88
 SHA256: e69172d37ce382345a577510ab5291a4f18f90a63fcd7c6c87be3b031869c2ca
 
 Package: omadeb-walker
-Version: 20260330.1-1+trixie
+Version: 20261224.0.0+trixie
 Architecture: all
-Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 4
-Depends: walker, elephant, elephant-desktopapplications, elephant-calc, elephant-clipboard, elephant-files, elephant-menus, elephant-providerlist, elephant-runner, elephant-symbols, elephant-todo, elephant-unicode, elephant-websearch
+Source: omakasui-walker
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: elephant, elephant-calc, elephant-clipboard, elephant-desktopapplications, elephant-files, elephant-menus, elephant-providerlist, elephant-runner, elephant-symbols, elephant-todo, elephant-unicode, elephant-websearch, walker
 Section: utils
 Priority: optional
-Homepage: https://github.com/omakasui/omakasui
-Description: Omakasui metapackage for walker and elephant providers.
- Installs walker, elephant, and all elephant provider packages in one shot.
-Filename: pool/omakasui-walker-20260330.1/omadeb-walker_20260330.1-1+trixie_all.deb
-Size: 1902
-MD5sum: 7d80d94d057e1e6dce74a34bd7bdc3c4
-SHA1: a8c46ffef2d1bc86638d6904a9be3279b8e3b012
-SHA256: 5f43f48a04786e8dffab7d734759c6096b19dc173724fa512aa2063a162f912a
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-core
+Description: Walker launcher for Omadeb
+ Installs Walker, Elephant and the Elephant providers Omadeb uses. It carries
+ only the dependencies.
+Filename: pool/walker/v20261224.0.0/omadeb-walker_20261224.0.0+trixie_all.deb
+Size: 2164
+MD5sum: 0c318364de8e46031c07935ae85c148f
+SHA1: adbe0d1c3ae0461cad44b7ebf2e82543ebf6dd76
+SHA256: bdd6210551666745bbbdf96da4730945bc34467d66dbcb4608809356ac96bd15
 
 Package: omadeb-zellij
 Version: 1:0.0.3
@@ -259,27 +268,28 @@ SHA1: 014e44ed47529560beb658ceb4067db2becdd879
 SHA256: 5c59ac6e90b6d0851fa0fd59bbc7a593640b7afafa964c2d0a45b6959fe24d7e
 
 Package: omakasui-core-archive-keyring
-Version: 1.2.1
+Version: 1.3.0+trixie
 Architecture: all
-Source: omakasui-archive-keyring
-Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
 Installed-Size: 21
-Depends: omakasui-archive-keyring (>= 1.2.0)
+Recommends: omakasui-archive-keyring
 Breaks: omakasui-archive-keyring (<< 1.1.0)
 Replaces: omakasui-archive-keyring (<< 1.1.0)
 Section: misc
 Priority: optional
 Multi-Arch: foreign
-Homepage: https://github.com/omakasui/keyrings
-Description: GPG keyring and APT source for the Omakasui core repository
- Provides the public key used to authenticate packages from
- core.omakasui.org, installed as /usr/share/keyrings/omakasui-core.gpg,
- and the matching source /etc/apt/sources.list.d/omakasui-core.sources.
-Filename: pool/omakasui-core-archive-keyring-1.2.1/omakasui-core-archive-keyring_1.2.1-1+trixie_all.deb
-Size: 3656
-MD5sum: 95e714d2855a87f3e946b296f35aad5c
-SHA1: 1eef557f29ec959fb10e02154b5c72e02432bfb5
-SHA256: 1e689a666031fc88bb1e2a228f4a48383048460b13caa1f61ef53662853c604a
+Homepage: https://github.com/omakasui/omakasui-core
+Description: keyring and APT source of core.omakasui.org
+ The key that signs the packages of Omabuntu and Omadeb, and the APT source of
+ core.omakasui.org for this system.
+ .
+ Some of those packages need software from packages.omakasui.org, whose keyring
+ is omakasui-archive-keyring.
+Filename: pool/core-archive-keyring/v1.3.0/omakasui-core-archive-keyring_1.3.0+trixie_all.deb
+Size: 3484
+MD5sum: 439f8d3cd7ee31b0c29fd8d3d6a2e578
+SHA1: 34a9680da63110cb3428cf71314c411a3578fcb3
+SHA256: 401f089291affb6ddca7e26c293a100c6a90c5d56b0f93ee7be371262bc5b1a3
 
 Package: omakasui-devtools
 Version: 0.0.3

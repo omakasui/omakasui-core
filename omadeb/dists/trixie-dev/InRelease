@@ -5,13 +5,11 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: trixie-dev
 Components: main
-Date: Thu, 24 Dec 2026 10:18:11 +0000
-Description: Omadeb packages
+Date: Thu, 24 Dec 2026 15:40:50 +0000
 Label: Omadeb
 Origin: Omakasui
 Suite: trixie-dev
 SHA256:
- cd7b7eabb75e1bd035cf6020198e855ecd1a4d53c4e7b6d5f2a9af44774cf89e              973 Release
  49893e93d24f7beb500f813c24b4bf21f13fd10dfe29c6620ce6aec559553f2a            15022 main/binary-amd64/Packages
  16a850c0da55a2ebc6b00371ecbf3ae88eb383893aded1d3fd0d56da30473a1d             4771 main/binary-amd64/Packages.gz
  ac913515b0b8bcb17840bae8c8c1e847d8509cd0f6d984307875305601f984c6             4584 main/binary-amd64/Packages.xz
@@ -20,8 +18,8 @@ SHA256:
  ac913515b0b8bcb17840bae8c8c1e847d8509cd0f6d984307875305601f984c6             4584 main/binary-arm64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQQsMt+s59QvVUAxZknlP1HLTV4G3wUCayzxYwAKCRDlP1HLTV4G
-3yhlAQD0PyTrZlP6SUBMca5kAR3T7yR+Yi4PimWALJ3iWBNSdgEA4D3ofeLVQFAW
-NTiKRNEOQMYlu/B7QQXl5kHmfY7nYwA=
-=9N6N
+iHUEARYKAB0WIQQsMt+s59QvVUAxZknlP1HLTV4G3wUCay09AgAKCRDlP1HLTV4G
+39NmAQC9pF1zWJOK9RIev5AIc4pTZmuunryyABaZ6vewzxwYPAD/WtDNF7H3Dia+
+hPIDKKBNjJqfdgxcSMix7m0qbJycyQA=
+=qTlD
 -----END PGP SIGNATURE-----
