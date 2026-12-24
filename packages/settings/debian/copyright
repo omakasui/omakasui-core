@@ -1,11 +1,16 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: omakasui-base
 Upstream-Contact: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Source: https://github.com/omakasui/omakasui-packages
+Source: https://github.com/omakasui/omakasui-core
 
 Files: *
 Copyright: 2025-2026 Luca Pattocchio
 License: MIT
+
+Files: share/common/firefox/policies.json
+Copyright: David Heinemeier Hansson
+License: MIT
+Comment: From https://github.com/basecamp/omarchy
 
 License: MIT
  Permission is hereby granted, free of charge, to any person obtaining a

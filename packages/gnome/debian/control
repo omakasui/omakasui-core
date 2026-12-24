@@ -5,7 +5,7 @@ Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
 Build-Depends: debhelper-compat (= 13)
 Standards-Version: 4.7.2
 Rules-Requires-Root: no
-Homepage: https://github.com/omakasui/omakasui-packages
+Homepage: https://github.com/omakasui/omakasui-core
 
 Package: omakub-gnome
 Architecture: all

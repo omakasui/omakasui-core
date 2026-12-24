@@ -1,7 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: omakasui-gdm
 Upstream-Contact: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Source: https://github.com/omakasui/omakasui-packages
+Source: https://github.com/omakasui/omakasui-core
 
 Files: *
 Copyright: 2025-2026 Luca Pattocchio

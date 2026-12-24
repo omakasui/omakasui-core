@@ -101,5 +101,5 @@ The distros of `package.yml` are those of [`archive.yml`](archive.yml), which ma
 ## Bringing a package in
 
 1. Copy the sources into the package folder, without the old repo's history; nothing outside it changes.
-2. Once the monorepo publishes the package, the old repo is **moving**: a last commit replaces its README with a notice (where it lives now, what stays valid there, such as packages already published), its GitHub description becomes "Moved to omakasui/omakasui-packages/<dir>", and open issues and pull requests are closed or moved.
+2. Once the monorepo publishes the package, the old repo is **moving**: a last commit replaces its README with a notice (where it lives now, what stays valid there, such as packages already published), its GitHub description becomes "Moved to omakasui/omakasui-core", and open issues and pull requests are closed or moved.
 3. Once no build, workflow or installer uses it (grep omabuntu, omadeb and the workflows), the repo is **archived**.
