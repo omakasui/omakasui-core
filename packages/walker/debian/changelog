@@ -1,0 +1,5 @@
+omakasui-walker (20261224.0.0) unstable; urgency=medium
+
+  * Same dependencies, now built in omakasui-core.
+
+ -- Luca Pattocchio <omakasui@lucapattocchio.dev>  Thu, 24 Dec 2026 12:00:00 +0100

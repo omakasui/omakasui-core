@@ -1,0 +1,50 @@
+Source: omakasui-walker
+Section: utils
+Priority: optional
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/omakasui/omakasui-core
+
+Package: omakub-walker
+Architecture: all
+Multi-Arch: foreign
+Depends: elephant,
+         elephant-calc,
+         elephant-clipboard,
+         elephant-desktopapplications,
+         elephant-files,
+         elephant-menus,
+         elephant-providerlist,
+         elephant-runner,
+         elephant-symbols,
+         elephant-todo,
+         elephant-unicode,
+         elephant-websearch,
+         walker,
+         ${misc:Depends}
+Description: Walker launcher for Omabuntu
+ Installs Walker, Elephant and the Elephant providers Omabuntu uses. It carries
+ only the dependencies.
+
+Package: omadeb-walker
+Architecture: all
+Multi-Arch: foreign
+Depends: elephant,
+         elephant-calc,
+         elephant-clipboard,
+         elephant-desktopapplications,
+         elephant-files,
+         elephant-menus,
+         elephant-providerlist,
+         elephant-runner,
+         elephant-symbols,
+         elephant-todo,
+         elephant-unicode,
+         elephant-websearch,
+         walker,
+         ${misc:Depends}
+Description: Walker launcher for Omadeb
+ Installs Walker, Elephant and the Elephant providers Omadeb uses. It carries
+ only the dependencies.

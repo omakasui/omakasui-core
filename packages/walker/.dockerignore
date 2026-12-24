@@ -1,0 +1,6 @@
+debian/omakub-walker
+debian/omadeb-walker
+debian/.debhelper
+debian/files
+debian/*.substvars
+debian/*debhelper*

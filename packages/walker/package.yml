@@ -1,0 +1,7 @@
+# Read by the monorepo CI: which suites to build for and how.
+type: native
+arch: all
+distros:
+  - debian13
+  - ubuntu2404
+  - ubuntu2604
