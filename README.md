@@ -60,3 +60,8 @@ Omabuntu and Omadeb live in their own repos. `tools/product-diff` compares two c
 tools/product-diff ../omabuntu ../omadeb
 ```
 
+## Credits
+
+`nvim/` is built on [LazyVim](https://github.com/LazyVim/LazyVim), under the Apache License 2.0, and ships its plugins, each under its own licence. Many of the defaults in `configs/` come from [Omarchy](https://github.com/omacom/omarchy) and [Omakub](https://github.com/omacom/omakub), under the MIT License.
+
+The `debian/copyright` of every package names the authors, licence and source of what it includes.
