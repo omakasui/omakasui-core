@@ -3,16 +3,17 @@
 # add, promote and remove change the index, build writes the signed metadata,
 # push publishes it.
 #
-#   tools/archive add <dir> <distro> <stable|dev> <tag> <deb>...
-#                                   register packages, assets of the release <tag>
-#   tools/archive promote <dir> [--target <path>] [<name>...]
-#                                   dev entries to stable: all, or the names given
-#   tools/archive remove <dir> <target> <name> [<channel>]
-#                                   drop a package from a target
-#   tools/archive build <dir> [--sign]
-#                                   Packages, by-hash, Release and InRelease
-#   tools/archive push <dir> <message>
-#                                   commit and push the checkout
+#   archive add <dir> <distro> <stable|dev> <tag> <deb>...
+#                             register packages, assets of the release <tag>
+#   archive promote <dir> [--target <path>] [<name>...]
+#                             dev entries to stable: all, or the ones named by
+#                             binary (elephant-files) or by package (elephant)
+#   archive remove <dir> <target> <name> [<channel>]
+#                             drop a package from a target
+#   archive build <dir> [--sign]
+#                             Packages, by-hash, Release and InRelease
+#   archive push <dir> <message>
+#                             commit and push the checkout
 #
 # The index, index/packages.tsv, holds one line per package and channel:
 #   <target> <arch> <name> <version> <filename> <size> <md5> <sha1> <sha256> <control_b64> <channel>
@@ -106,15 +107,75 @@ index_file() {
 replace_index() {
   local index="$1" new_rows="$2"
 
-  sort -k1,1 -k3,3 -k2,2 -k11,11 "$new_rows" >"$index"
+  LC_ALL=C sort -k1,1 -k3,3 -k2,2 -k11,11 "$new_rows" >"$index"
   rm -f "$new_rows"
+}
+
+# A version is published once: other bytes under it would never reach the
+# systems that have it, and would fail the clients holding its index. An older
+# one is a publication that comes late, and would undo a newer one.
+check_version() {
+  local index="$1" target="$2" name="$3" version="$4" arch="$5" sha256="$6"
+  local published_arch published_version published_sha256
+
+  while read -r published_arch published_version published_sha256; do
+    if dpkg --compare-versions "$version" lt "$published_version"; then
+      die "$target already has $name $published_version, newer than $version"
+    fi
+
+    if [[ $published_arch == "$arch" && $published_version == "$version" && $published_sha256 != "$sha256" ]]; then
+      die "$name $version is already published in $target with other content: raise the version, or its revision"
+    fi
+  done < <(awk -v target="$target" -v name="$name" '$1 == target && $3 == name { print $2, $4, $9 }' "$index")
+}
+
+add_package() {
+  local index="$1" target="$2" channel="$3" tag="$4" deb="$5"
+  local name version arch file sha256 rows
+
+  name="$(dpkg-deb -f "$deb" Package)"
+  version="$(dpkg-deb -f "$deb" Version)"
+  arch="$(dpkg-deb -f "$deb" Architecture)"
+  file="$(basename "$deb")"
+  sha256="$(sha256sum "$deb" | cut -d' ' -f1)"
+
+  # GitHub renames an asset with any other character, and the index would
+  # name a file that does not exist.
+  if [[ ! $file =~ ^[A-Za-z0-9._+-]+$ ]]; then
+    die "$file cannot be the name of a release asset"
+  fi
+
+  check_version "$index" "$target" "$name" "$version" "$arch" "$sha256"
+
+  # A package has an entry per architecture, or a single one for all of them.
+  # A stable entry replaces the dev one too, which is never newer.
+  rows="$(mktemp)"
+  awk -v target="$target" -v arch="$arch" -v name="$name" -v channel="$channel" '
+    function replaced() {
+      return $1 == target && $3 == name &&
+        ($2 == arch || $2 == "all" || arch == "all") &&
+        ($11 == channel || channel == "stable")
+    }
+    !replaced()
+  ' "$index" >"$rows"
+  printf '%s %s %s %s %s %s %s %s %s %s %s\n' \
+    "$target" "$arch" "$name" "$version" "pool/$tag/$file" \
+    "$(stat -c %s "$deb")" \
+    "$(md5sum "$deb" | cut -d' ' -f1)" \
+    "$(sha1sum "$deb" | cut -d' ' -f1)" \
+    "$sha256" \
+    "$(dpkg-deb -f "$deb" | base64 -w0)" \
+    "$channel" >>"$rows"
+  replace_index "$index" "$rows"
+
+  echo "archive: $target $name $version ($channel)"
 }
 
 cmd_add() {
   local dir="$1" distro="$2" channel="$3" tag="$4"
   shift 4
 
-  local index target deb name version arch file sha256 published rows
+  local index target deb
 
   if [[ $channel != stable && $channel != dev ]]; then
     die "channel must be stable or dev: $channel"
@@ -124,40 +185,7 @@ cmd_add() {
   target="$(target_of_distro "$distro")"
 
   for deb in "$@"; do
-    name="$(dpkg-deb -f "$deb" Package)"
-    version="$(dpkg-deb -f "$deb" Version)"
-    arch="$(dpkg-deb -f "$deb" Architecture)"
-    file="$(basename "$deb")"
-    sha256="$(sha256sum "$deb" | cut -d' ' -f1)"
-
-    # GitHub renames an asset with any other character, and the index would
-    # name a file that does not exist.
-    if [[ ! $file =~ ^[A-Za-z0-9._+-]+$ ]]; then
-      die "$file cannot be the name of a release asset"
-    fi
-
-    # A version is published once: other bytes under it would never reach
-    # the systems that have it, and would fail the clients holding its index.
-    published="$(awk -v target="$target" -v arch="$arch" -v name="$name" -v version="$version" \
-      '$1 == target && $2 == arch && $3 == name && $4 == version { print $9; exit }' "$index")"
-    if [[ -n $published && $published != "$sha256" ]]; then
-      die "$name $version is already published in $target with other content: raise the version"
-    fi
-
-    rows="$(mktemp)"
-    awk -v target="$target" -v arch="$arch" -v name="$name" -v channel="$channel" \
-      '!($1 == target && $2 == arch && $3 == name && $11 == channel)' "$index" >"$rows"
-    printf '%s %s %s %s %s %s %s %s %s %s %s\n' \
-      "$target" "$arch" "$name" "$version" "pool/$tag/$file" \
-      "$(stat -c %s "$deb")" \
-      "$(md5sum "$deb" | cut -d' ' -f1)" \
-      "$(sha1sum "$deb" | cut -d' ' -f1)" \
-      "$sha256" \
-      "$(dpkg-deb -f "$deb" | base64 -w0)" \
-      "$channel" >>"$rows"
-    replace_index "$index" "$rows"
-
-    echo "archive: $target $name $version ($channel)"
+    add_package "$index" "$target" "$channel" "$tag" "$deb"
   done
 }
 
@@ -175,7 +203,8 @@ cmd_promote() {
   fi
   names=("$@")
 
-  # A promoted dev entry replaces the stable one of the same package.
+  # A promoted entry replaces the stable one of its architecture. One for all
+  # architectures replaces every other, and the other way round.
   rows="$(mktemp)"
   awk -v target="$target" -v names="${names[*]}" '
     BEGIN {
@@ -184,26 +213,35 @@ cmd_promote() {
         wanted[list[i]] = 1
       }
     }
+    # The package is in the tag: pool/<package>-<version>/<deb> or
+    # pool/<package>/v<version>/<deb>.
+    function package_name(   name) {
+      name = $5
+      sub(/^pool\//, "", name)
+      sub(/[-\/]v?[0-9].*$/, "", name)
+      return name
+    }
     function selected() {
-      return (target == "" || $1 == target) && (count == 0 || ($3 in wanted))
+      return (target == "" || $1 == target) &&
+        (count == 0 || ($3 in wanted) || (package_name() in wanted))
+    }
+    function replaced() {
+      return (($1, $2, $3) in promoted) || (($1, "all", $3) in promoted) ||
+        ($2 == "all" && ($1, "any", $3) in promoted)
     }
     FNR == NR {
       if ($11 == "dev" && selected()) {
-        promoted[$1 FS $2 FS $3] = 1
+        promoted[$1, $2, $3] = 1
+        promoted[$1, "any", $3] = 1
       }
       next
     }
-    {
-      key = $1 FS $2 FS $3
-      if (!(key in promoted)) {
-        print
-        next
-      }
-      if ($11 == "dev") {
-        $11 = "stable"
-        print
-      }
+    $11 == "dev" && selected() {
+      $11 = "stable"
+      print
+      next
     }
+    $11 == "dev" || !replaced()
   ' "$index" "$index" >"$rows"
 
   promoted="$(awk '$11 == "dev"' "$index" | wc -l)"
@@ -327,6 +365,9 @@ write_release() {
   local suite_dir="$1" published_suite="$2" label="$3"
   local release
 
+  # apt-ftparchive would list the previous one among the indexes.
+  rm -f "$suite_dir/Release"
+
   release="$(mktemp)"
   apt-ftparchive \
     -o APT::FTPArchive::Release::Origin="$(config .origin)" \
@@ -335,7 +376,6 @@ write_release() {
     -o APT::FTPArchive::Release::Codename="$published_suite" \
     -o APT::FTPArchive::Release::Architectures="amd64 arm64" \
     -o APT::FTPArchive::Release::Components="main" \
-    -o APT::FTPArchive::Release::Description="$label packages" \
     -o APT::FTPArchive::Release::Acquire-By-Hash="yes" \
     -o APT::FTPArchive::Release::MD5=false \
     -o APT::FTPArchive::Release::SHA1=false \

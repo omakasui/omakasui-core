@@ -74,6 +74,10 @@ archive() {
   "$archive_tool" "$@" >/dev/null
 }
 
+is_refused() {
+  ! archive "$@" 2>/dev/null
+}
+
 # --- the archive branch and the releases -------------------------------------
 
 make_key() {
@@ -279,30 +283,45 @@ done
 in_every_suite check_between_publications
 check "apt downloads the indexes by hash" grep -q '/by-hash/SHA256/' "$test_dir/access.log"
 
-# --- what add refuses --------------------------------------------------------
+# --- two publications at the same time ---------------------------------------
 
 first_suite="${suites[0]}"
-first_deb="$test_dir/debs/omakasui-archive-test_2.0.0+${first_suite}_all.deb"
-
-refuses() {
-  ! archive add "$work" "${DISTRO[$first_suite]}" dev archive-test/v2.0.0 "$1" 2>/dev/null
-}
+late="$test_dir/late"
+git clone --quiet "$origin" "$late"
 
 checkout
-check "adding the same file again is fine" \
-  archive add "$work" "${DISTRO[$first_suite]}" dev archive-test/v2.0.0 "$first_deb"
+archive add "$work" "${DISTRO[$first_suite]}" dev parallel-first/v1.0.0 \
+  "$(make_deb omakasui-parallel-first 1.0.0 "$first_suite")"
+publish "the first of two"
+
+archive add "$late" "${DISTRO[$first_suite]}" dev parallel-second/v1.0.0 \
+  "$(make_deb omakasui-parallel-second 1.0.0 "$first_suite")"
+archive build "$late" --sign
+check "a publication cannot overwrite another" \
+  is_refused push "$late" "the second, from the archive before the first"
+
+# --- what add refuses --------------------------------------------------------
+
+published_deb="$test_dir/debs/omakasui-archive-test_2.0.0+${first_suite}_all.deb"
+older_deb="$test_dir/debs/omakasui-archive-test_1.0.0+${first_suite}_all.deb"
+
+add_again=(add "$work" "${DISTRO[$first_suite]}" dev archive-test/v2.0.0)
+
+checkout
+check "adding the same file again is fine" archive "${add_again[@]}" "$published_deb"
+check "an older version is refused" is_refused "${add_again[@]}" "$older_deb"
 
 other_root="$test_dir/other/root"
 mkdir -p "$other_root/DEBIAN"
 sed 's/^Description: .*/Description: other content/' \
   "$test_dir/debs/omakasui-archive-test-2.0.0-$first_suite/DEBIAN/control" >"$other_root/DEBIAN/control"
-dpkg-deb --build --root-owner-group "$other_root" "$test_dir/other/$(basename "$first_deb")" >/dev/null
+dpkg-deb --build --root-owner-group "$other_root" "$test_dir/other/$(basename "$published_deb")" >/dev/null
 check "a published version cannot change content" \
-  refuses "$test_dir/other/$(basename "$first_deb")"
+  is_refused "${add_again[@]}" "$test_dir/other/$(basename "$published_deb")"
 
-cp "$first_deb" "$test_dir/other/omakasui-archive-test_3.0.0~rc1_all.deb"
+cp "$published_deb" "$test_dir/other/omakasui-archive-test_3.0.0~rc1_all.deb"
 check "a name that GitHub would change is refused" \
-  refuses "$test_dir/other/omakasui-archive-test_3.0.0~rc1_all.deb"
+  is_refused "${add_again[@]}" "$test_dir/other/omakasui-archive-test_3.0.0~rc1_all.deb"
 
 # --- retention ---------------------------------------------------------------
 
