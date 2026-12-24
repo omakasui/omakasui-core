@@ -13,7 +13,7 @@ archive_file="$repo_dir/archive.yml"
 maintainer="Luca Pattocchio <omakasui@lucapattocchio.dev>"
 keyring_package="omakasui-core-archive-keyring"
 # Packages whose epoch is already published; nobody else gets one.
-epoch_packages="nvim zellij"
+epoch_packages="nvim"
 errors=0
 
 error() {

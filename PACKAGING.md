@@ -38,7 +38,7 @@ Commands live in `/usr/lib/<product>/bin/<product>-X`, the plugin folder that th
   - it publishes them to the archive on the dev channel, where they wait for promotion to stable (the Archive workflow).
 - To ship a change, add a changelog entry: changes under an already released version are built and tested, never published.
 - The built `Version` is `X.Y.Z+<suite>`, with no revision, because format 3.0 (native) rejects one. The suite suffix is added at build time and never committed.
-- An epoch stays only where one is already published (nvim, zellij).
+- An epoch stays only where one is already published (nvim).
 
 ### 4. Package layout
 

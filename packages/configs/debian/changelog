@@ -1,3 +1,11 @@
+omakasui-configs (0.4.0) unstable; urgency=medium
+
+  * Zellij joins, with the colors of the terminal instead of a theme.
+  * debian/copyright credits Omarchy for the shell and most of the app
+    defaults, and Omakub for the Zellij config.
+
+ -- Luca Pattocchio <omakasui@lucapattocchio.dev>  Thu, 24 Dec 2026 12:00:00 +0100
+
 omakasui-configs (0.3.0) unstable; urgency=medium
 
   * Defaults are copied into home once with <product>-config-seed, and then
