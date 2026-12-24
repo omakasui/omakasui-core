@@ -1,134 +1,25 @@
-Package: omakasui-walker
-Version: 20260330.1
+Package: omakasui-core-archive-keyring
+Version: 1.2.1
 Architecture: all
-Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 4
-Depends: walker, elephant, elephant-desktopapplications, elephant-calc, elephant-clipboard, elephant-files, elephant-menus, elephant-providerlist, elephant-runner, elephant-symbols, elephant-todo, elephant-unicode, elephant-websearch, walker (>= 2.16.1-omakasui1), elephant (>= 2.21.0)
-Section: utils
-Priority: optional
-Homepage: https://github.com/omakasui/omakasui
-Description: Omakasui metapackage for walker and elephant providers. Installs walker, elephant, and all elephant provider packages in one shot.
- .
-Filename: pool/omakasui-walker-20260330.1/omakasui-walker_20260330.1_ubuntu2404_all.deb
-Size: 706
-MD5sum: 535435d4d86a8729bfde5050b58362fe
-SHA1: c1bb329df9a023858d7ea85d0fb998ec861f6bb9
-SHA256: 6e45932eab333bac520488b5cf07f1276b9d4f83fcb9e62e1eee074ea070af8c
-
-Package: omakub-walker
-Version: 20260330.1-1+noble
-Architecture: all
-Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 4
-Depends: walker, elephant, elephant-desktopapplications, elephant-calc, elephant-clipboard, elephant-files, elephant-menus, elephant-providerlist, elephant-runner, elephant-symbols, elephant-todo, elephant-unicode, elephant-websearch
-Section: utils
-Priority: optional
-Homepage: https://github.com/omakasui/omakasui
-Description: Omakasui metapackage for walker and elephant providers.
- Installs walker, elephant, and all elephant provider packages in one shot.
-Filename: pool/omakasui-walker-20260330.1/omakub-walker_20260330.1-1+noble_all.deb
-Size: 1896
-MD5sum: 411b277c7980cfcc96047880c9c5f5e0
-SHA1: ec3ae82380fceccb9443237192c2491965b06a6a
-SHA256: 77c079daa8339786181fde0ec344c8301734ecafa40a6a00e3a45f06c59008f6
-
-Package: omakub-devtools
-Version: 0.0.3
-Architecture: all
-Source: omakasui-devtools
+Source: omakasui-archive-keyring
 Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
-Installed-Size: 11
-Depends: omakasui-devtools (= 0.0.3)
-Section: devel
-Priority: optional
-Homepage: https://github.com/omakasui/omakasui-devtools
-Description: Development tooling for Omabuntu environments
- Provides the omakub-devtools command. Not intended for end-user installation.
-Filename: pool/omakasui-devtools-0.0.3/omakub-devtools_0.0.3-1+noble_all.deb
-Size: 2280
-MD5sum: 09f7cbe10891947f240183596a07b662
-SHA1: 5edd660316ef0bae3448d60e8e3dfd8240698355
-SHA256: 8212bf41e27309acb62a9f9d4f33374bb4e6e6c3d0d96b97140086b880498b48
-
-Package: omakasui-nvim
-Version: 1:0.0.4
-Architecture: all
-Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
-Installed-Size: 135045
-Depends: nvim, git, gum, xdg-utils
-Breaks: omadeb-nvim (<< 1:0.0.2~), omakub-nvim (<< 1:0.0.2~)
-Replaces: omadeb-nvim (<< 1:0.0.2~), omakub-nvim (<< 1:0.0.2~)
-Section: editors
+Installed-Size: 21
+Depends: omakasui-archive-keyring (>= 1.2.0)
+Breaks: omakasui-archive-keyring (<< 1.1.0)
+Replaces: omakasui-archive-keyring (<< 1.1.0)
+Section: misc
 Priority: optional
 Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-nvim
-Description: Pre-built LazyVim configuration (shared payload)
- Installs pre-cached LazyVim config and plugins to /usr/share/omakasui-nvim,
- plus the shared setup script. Install omakub-nvim or omadeb-nvim to get the
- project-specific setup command.
-Filename: pool/omakasui-nvim-0.0.4/omakasui-nvim_0.0.4-1+noble_all.deb
-Size: 78918548
-MD5sum: 4d2fd92177bce44c4dbf48e4487a5b05
-SHA1: fdb41c4e4c4300ca1531dd2de47e21cdebca623b
-SHA256: 516300eecb1ce753f4bb5564a1b7f88dc76c3cc6037aa8c0558cb7f3ef20aa19
-
-Package: omakub-nvim
-Version: 1:0.0.4
-Architecture: all
-Source: omakasui-nvim
-Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
-Installed-Size: 12
-Depends: omakasui-nvim (= 1:0.0.4)
-Section: editors
-Priority: optional
-Homepage: https://github.com/omakasui/omakasui-nvim
-Description: Pre-built LazyVim configuration for Omabuntu/Omakub
- Provides the omakub-setup-nvim command, which activates the shared
- omakasui-nvim payload for the current user.
-Filename: pool/omakasui-nvim-0.0.4/omakub-nvim_0.0.4-1+noble_all.deb
-Size: 2858
-MD5sum: ead2a540b1567ab7bd9c4f2f3466bf02
-SHA1: 0d4c784c4a6ddfc5f93354802076f2b210d44605
-SHA256: c534a0f639854b79abc293cdfdab59608a7e2fa274d2ee737c7667410de714b1
-
-Package: omakasui-zellij
-Version: 1:0.0.3
-Architecture: all
-Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
-Installed-Size: 29
-Depends: zellij, gum
-Section: utils
-Priority: optional
-Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-zellij
-Description: Zellij configuration (shared payload)
- Installs the omakub-based zellij configuration to /usr/share/omakasui-zellij,
- plus the shared setup script. Install omakub-zellij or omadeb-zellij to get
- the project-specific setup command.
-Filename: pool/omakasui-zellij-0.0.3/omakasui-zellij_0.0.3-1+noble_all.deb
-Size: 6192
-MD5sum: 8903bce407f1acdc6db8348ecb4ff6ce
-SHA1: 974b3ea39a2ee54b5ca9983de4f1c54167cb6abf
-SHA256: 6579397facd75932673034309a199220f284a85427da68520c4c72b359ae150a
-
-Package: omakub-zellij
-Version: 1:0.0.3
-Architecture: all
-Source: omakasui-zellij
-Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
-Installed-Size: 11
-Depends: omakasui-zellij (= 1:0.0.3)
-Section: utils
-Priority: optional
-Homepage: https://github.com/omakasui/omakasui-zellij
-Description: Zellij configuration for Omabuntu/Omakub
- Provides the omakub-setup-zellij command, which activates the shared
- omakasui-zellij configuration for the current user.
-Filename: pool/omakasui-zellij-0.0.3/omakub-zellij_0.0.3-1+noble_all.deb
-Size: 2098
-MD5sum: 084cb12487c115a2b8856456097e2214
-SHA1: b52689f9282ee180c637dee9974005eac26ecd3c
-SHA256: fed3f0ac361fcaf8d68e16c3dd1ce1edf05d3af8e5f79edf885e590bd5373a1f
+Homepage: https://github.com/omakasui/keyrings
+Description: GPG keyring and APT source for the Omakasui core repository
+ Provides the public key used to authenticate packages from
+ core.omakasui.org, installed as /usr/share/keyrings/omakasui-core.gpg,
+ and the matching source /etc/apt/sources.list.d/omakasui-core.sources.
+Filename: pool/omakasui-core-archive-keyring-1.2.1/omakasui-core-archive-keyring_1.2.1-1+noble_all.deb
+Size: 3578
+MD5sum: b77a82559370b076bc5241981386a53f
+SHA1: b26a95d32adc8d8c99d2a37a2f9dde000ca534ae
+SHA256: 97a1a26667fc6e45ef2ebfce01afcde6c130c8257c5c3d55de467db03a2e1bc1
 
 Package: omakasui-devtools
 Version: 0.0.3
@@ -155,28 +46,174 @@ MD5sum: 20723ef9a7e76440c8236798de65693b
 SHA1: 3b87ff51dd3282749dbd371742c20d25e86e1ede
 SHA256: ec935f63fda9ec4590030d45ecc3a67a241a044023b2c328be32f7c2f2d5022a
 
-Package: omakasui-core-archive-keyring
-Version: 1.2.1
+Package: omakasui-nvim
+Version: 1:0.0.4
 Architecture: all
-Source: omakasui-archive-keyring
 Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
-Installed-Size: 21
-Depends: omakasui-archive-keyring (>= 1.2.0)
-Breaks: omakasui-archive-keyring (<< 1.1.0)
-Replaces: omakasui-archive-keyring (<< 1.1.0)
+Installed-Size: 135045
+Depends: nvim, git, gum, xdg-utils
+Breaks: omadeb-nvim (<< 1:0.0.2~), omakub-nvim (<< 1:0.0.2~)
+Replaces: omadeb-nvim (<< 1:0.0.2~), omakub-nvim (<< 1:0.0.2~)
+Section: editors
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-nvim
+Description: Pre-built LazyVim configuration (shared payload)
+ Installs pre-cached LazyVim config and plugins to /usr/share/omakasui-nvim,
+ plus the shared setup script. Install omakub-nvim or omadeb-nvim to get the
+ project-specific setup command.
+Filename: pool/omakasui-nvim-0.0.4/omakasui-nvim_0.0.4-1+noble_all.deb
+Size: 78918548
+MD5sum: 4d2fd92177bce44c4dbf48e4487a5b05
+SHA1: fdb41c4e4c4300ca1531dd2de47e21cdebca623b
+SHA256: 516300eecb1ce753f4bb5564a1b7f88dc76c3cc6037aa8c0558cb7f3ef20aa19
+
+Package: omakasui-walker
+Version: 20260330.1
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 4
+Depends: walker, elephant, elephant-desktopapplications, elephant-calc, elephant-clipboard, elephant-files, elephant-menus, elephant-providerlist, elephant-runner, elephant-symbols, elephant-todo, elephant-unicode, elephant-websearch, walker (>= 2.16.1-omakasui1), elephant (>= 2.21.0)
+Section: utils
+Priority: optional
+Homepage: https://github.com/omakasui/omakasui
+Description: Omakasui metapackage for walker and elephant providers. Installs walker, elephant, and all elephant provider packages in one shot.
+ .
+Filename: pool/omakasui-walker-20260330.1/omakasui-walker_20260330.1_ubuntu2404_all.deb
+Size: 706
+MD5sum: 535435d4d86a8729bfde5050b58362fe
+SHA1: c1bb329df9a023858d7ea85d0fb998ec861f6bb9
+SHA256: 6e45932eab333bac520488b5cf07f1276b9d4f83fcb9e62e1eee074ea070af8c
+
+Package: omakasui-zellij
+Version: 1:0.0.3
+Architecture: all
+Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
+Installed-Size: 29
+Depends: zellij, gum
+Section: utils
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-zellij
+Description: Zellij configuration (shared payload)
+ Installs the omakub-based zellij configuration to /usr/share/omakasui-zellij,
+ plus the shared setup script. Install omakub-zellij or omadeb-zellij to get
+ the project-specific setup command.
+Filename: pool/omakasui-zellij-0.0.3/omakasui-zellij_0.0.3-1+noble_all.deb
+Size: 6192
+MD5sum: 8903bce407f1acdc6db8348ecb4ff6ce
+SHA1: 974b3ea39a2ee54b5ca9983de4f1c54167cb6abf
+SHA256: 6579397facd75932673034309a199220f284a85427da68520c4c72b359ae150a
+
+Package: omakub
+Version: 0.2.0+noble
+Architecture: all
+Source: omakasui-settings
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: omakub-settings (= 0.2.0+noble), omakub-gnome | omakub-desktop
+Recommends: omakub-configs, omakub-docker, omakub-gdm | omakub-login, omakub-plymouth
+Section: metapackages
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Omabuntu, an omakase Ubuntu setup for developers
+ Installs the Omabuntu system settings and its desktop module. The boot and login
+ modules, Docker and the default configuration are recommended: each can be
+ removed or replaced without breaking the rest.
+Filename: pool/omakasui-packages/settings/v0.2.0/omakub_0.2.0+noble_all.deb
+Size: 2582
+MD5sum: 43fd7c25f6634cba5f61e0a294f92955
+SHA1: fb71e4b7304303d0863a0dbe52bfe61fac62bf41
+SHA256: 02db99e6e2f609b57fc9ff92677415f1676905c7dbb77a5dce692a702534826a
+
+Package: omakub-base
+Version: 0.2.0+noble
+Architecture: all
+Source: omakasui-settings
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: omakub-settings (= 0.2.0+noble)
+Section: oldlibs
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: transitional package for omakub-settings
+ omakub-base became omakub-settings, which holds only the system settings.
+ This package can be removed.
+Filename: pool/omakasui-packages/settings/v0.2.0/omakub-base_0.2.0+noble_all.deb
+Size: 2462
+MD5sum: 5fa1fbc605887871f2d2a3b356100d09
+SHA1: 86596da3455fca7fb847cd04e7e978ac22b35c0c
+SHA256: 0d1f606cbfb2212104f601c4503315f1dd185427b74c85328218614bd6b82d1d
+
+Package: omakub-configs
+Version: 0.3.0+noble
+Architecture: all
+Source: omakasui-configs
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 135
+Recommends: bash-completion, xdg-user-dirs
 Section: misc
 Priority: optional
 Multi-Arch: foreign
-Homepage: https://github.com/omakasui/keyrings
-Description: GPG keyring and APT source for the Omakasui core repository
- Provides the public key used to authenticate packages from
- core.omakasui.org, installed as /usr/share/keyrings/omakasui-core.gpg,
- and the matching source /etc/apt/sources.list.d/omakasui-core.sources.
-Filename: pool/omakasui-core-archive-keyring-1.2.1/omakasui-core-archive-keyring_1.2.1-1+noble_all.deb
-Size: 3578
-MD5sum: b77a82559370b076bc5241981386a53f
-SHA1: b26a95d32adc8d8c99d2a37a2f9dde000ca534ae
-SHA256: 97a1a26667fc6e45ef2ebfce01afcde6c130c8257c5c3d55de467db03a2e1bc1
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Default configuration for Omabuntu
+ Defaults for the shell and the terminal and command-line apps of Omabuntu,
+ in /usr/share/omakub-configs/home. omakub-config-seed copies each one into
+ home where the file is missing; from then on the copy is the user's, and
+ removing the package leaves it working.
+ .
+ Also an XDG layer with default applications, user directories, the default
+ terminal and desktop entries, which files in home override.
+Filename: pool/omakasui-packages/configs/v0.3.0/omakub-configs_0.3.0+noble_all.deb
+Size: 36170
+MD5sum: 31997f7abe8941b4f7c3c204cf4598bb
+SHA1: 40102a30e5646070bff8e7bcbeb5180a910896d7
+SHA256: 32178c1c2edb930e81f7bcd052132b0401a3519d58497d18afa4131c7e8b0b3e
+
+Package: omakub-devtools
+Version: 0.0.3
+Architecture: all
+Source: omakasui-devtools
+Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
+Installed-Size: 11
+Depends: omakasui-devtools (= 0.0.3)
+Section: devel
+Priority: optional
+Homepage: https://github.com/omakasui/omakasui-devtools
+Description: Development tooling for Omabuntu environments
+ Provides the omakub-devtools command. Not intended for end-user installation.
+Filename: pool/omakasui-devtools-0.0.3/omakub-devtools_0.0.3-1+noble_all.deb
+Size: 2280
+MD5sum: 09f7cbe10891947f240183596a07b662
+SHA1: 5edd660316ef0bae3448d60e8e3dfd8240698355
+SHA256: 8212bf41e27309acb62a9f9d4f33374bb4e6e6c3d0d96b97140086b880498b48
+
+Package: omakub-docker
+Version: 0.1.1+noble
+Architecture: all
+Source: omakasui-docker
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 18
+Depends: docker-ce | docker.io, init-system-helpers
+Recommends: docker-buildx-plugin | docker-buildx, docker-compose-plugin | docker-compose-v2 | docker-compose, lazydocker, ufw-docker
+Section: admin
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Docker settings for Omabuntu
+ Capped container logs, container DNS through the host's resolver, and
+ Docker started on demand by its socket instead of at boot.
+ .
+ Nobody joins the docker group, which is root-equivalent: Docker runs
+ through sudo or polkit. Sudoless Docker is an explicit choice, behind a
+ warning: omakub setup sudoless-docker.
+Filename: pool/omakasui-packages/docker/v0.1.1/omakub-docker_0.1.1+noble_all.deb
+Size: 3260
+MD5sum: f8805fceb66ffceba162af16b0207a29
+SHA1: b789e09030d0c3098cf31137c8e8f9b73ac37ed6
+SHA256: 4f7bbd4539b838e6e42dc793e3d3cbd10bda073f6e89f9c4e74614ef448d903b
 
 Package: omakub-gdm
 Version: 0.1.0+noble
@@ -225,6 +262,25 @@ MD5sum: 8cbb965f955ebcc380fcb794e1bd2f16
 SHA1: a04af8d6a481894ea8d573db2a4744d4d1986243
 SHA256: fd2889aa6aae9c35561120fee75878a6031e144976b003b75b69afdc5b7c4b84
 
+Package: omakub-nvim
+Version: 1:0.0.4
+Architecture: all
+Source: omakasui-nvim
+Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
+Installed-Size: 12
+Depends: omakasui-nvim (= 1:0.0.4)
+Section: editors
+Priority: optional
+Homepage: https://github.com/omakasui/omakasui-nvim
+Description: Pre-built LazyVim configuration for Omabuntu/Omakub
+ Provides the omakub-setup-nvim command, which activates the shared
+ omakasui-nvim payload for the current user.
+Filename: pool/omakasui-nvim-0.0.4/omakub-nvim_0.0.4-1+noble_all.deb
+Size: 2858
+MD5sum: ead2a540b1567ab7bd9c4f2f3466bf02
+SHA1: 0d4c784c4a6ddfc5f93354802076f2b210d44605
+SHA256: c534a0f639854b79abc293cdfdab59608a7e2fa274d2ee737c7667410de714b1
+
 Package: omakub-plymouth
 Version: 0.1.0+noble
 Architecture: all
@@ -246,78 +302,6 @@ Size: 2048
 MD5sum: 7abfa2fc1cf2a12ffe13571128851d89
 SHA1: 7926380ada245a88a5949c104d259213451843c3
 SHA256: eb56a5bada1ef086ee12a1bd68d05a51cabeae7b0057d708f916929550a66c40
-
-Package: omakub-configs
-Version: 0.3.0+noble
-Architecture: all
-Source: omakasui-configs
-Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Installed-Size: 135
-Recommends: bash-completion, xdg-user-dirs
-Section: misc
-Priority: optional
-Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-packages
-Description: Default configuration for Omabuntu
- Defaults for the shell and the terminal and command-line apps of Omabuntu,
- in /usr/share/omakub-configs/home. omakub-config-seed copies each one into
- home where the file is missing; from then on the copy is the user's, and
- removing the package leaves it working.
- .
- Also an XDG layer with default applications, user directories, the default
- terminal and desktop entries, which files in home override.
-Filename: pool/omakasui-packages/configs/v0.3.0/omakub-configs_0.3.0+noble_all.deb
-Size: 36170
-MD5sum: 31997f7abe8941b4f7c3c204cf4598bb
-SHA1: 40102a30e5646070bff8e7bcbeb5180a910896d7
-SHA256: 32178c1c2edb930e81f7bcd052132b0401a3519d58497d18afa4131c7e8b0b3e
-
-Package: omakub-docker
-Version: 0.1.1+noble
-Architecture: all
-Source: omakasui-docker
-Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Installed-Size: 18
-Depends: docker-ce | docker.io, init-system-helpers
-Recommends: docker-buildx-plugin | docker-buildx, docker-compose-plugin | docker-compose-v2 | docker-compose, lazydocker, ufw-docker
-Section: admin
-Priority: optional
-Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-packages
-Description: Docker settings for Omabuntu
- Capped container logs, container DNS through the host's resolver, and
- Docker started on demand by its socket instead of at boot.
- .
- Nobody joins the docker group, which is root-equivalent: Docker runs
- through sudo or polkit. Sudoless Docker is an explicit choice, behind a
- warning: omakub setup sudoless-docker.
-Filename: pool/omakasui-packages/docker/v0.1.1/omakub-docker_0.1.1+noble_all.deb
-Size: 3260
-MD5sum: f8805fceb66ffceba162af16b0207a29
-SHA1: b789e09030d0c3098cf31137c8e8f9b73ac37ed6
-SHA256: 4f7bbd4539b838e6e42dc793e3d3cbd10bda073f6e89f9c4e74614ef448d903b
-
-Package: omakub
-Version: 0.2.0+noble
-Architecture: all
-Source: omakasui-settings
-Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Installed-Size: 9
-Depends: omakub-settings (= 0.2.0+noble), omakub-gnome | omakub-desktop
-Recommends: omakub-configs, omakub-docker, omakub-gdm | omakub-login, omakub-plymouth
-Section: metapackages
-Priority: optional
-Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-packages
-Description: Omabuntu, an omakase Ubuntu setup for developers
- Installs the Omabuntu system settings and its desktop module. The boot and login
- modules, Docker and the default configuration are recommended: each can be
- removed or replaced without breaking the rest.
-Filename: pool/omakasui-packages/settings/v0.2.0/omakub_0.2.0+noble_all.deb
-Size: 2582
-MD5sum: 43fd7c25f6634cba5f61e0a294f92955
-SHA1: fb71e4b7304303d0863a0dbe52bfe61fac62bf41
-SHA256: 02db99e6e2f609b57fc9ff92677415f1676905c7dbb77a5dce692a702534826a
 
 Package: omakub-settings
 Version: 0.2.0+noble
@@ -343,23 +327,39 @@ MD5sum: 4f2b23983049cec19a4dd79b590c37c9
 SHA1: c8d38ea3ec5b391af43c1f56665b86651de7c044
 SHA256: d47f56944dbc0b5554ae581f6f69b59a01e9c9d330821d26a621f0b164cd5426
 
-Package: omakub-base
-Version: 0.2.0+noble
+Package: omakub-walker
+Version: 20260330.1-1+noble
 Architecture: all
-Source: omakasui-settings
-Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Installed-Size: 9
-Depends: omakub-settings (= 0.2.0+noble)
-Section: oldlibs
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 4
+Depends: walker, elephant, elephant-desktopapplications, elephant-calc, elephant-clipboard, elephant-files, elephant-menus, elephant-providerlist, elephant-runner, elephant-symbols, elephant-todo, elephant-unicode, elephant-websearch
+Section: utils
 Priority: optional
-Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-packages
-Description: transitional package for omakub-settings
- omakub-base became omakub-settings, which holds only the system settings.
- This package can be removed.
-Filename: pool/omakasui-packages/settings/v0.2.0/omakub-base_0.2.0+noble_all.deb
-Size: 2462
-MD5sum: 5fa1fbc605887871f2d2a3b356100d09
-SHA1: 86596da3455fca7fb847cd04e7e978ac22b35c0c
-SHA256: 0d1f606cbfb2212104f601c4503315f1dd185427b74c85328218614bd6b82d1d
+Homepage: https://github.com/omakasui/omakasui
+Description: Omakasui metapackage for walker and elephant providers.
+ Installs walker, elephant, and all elephant provider packages in one shot.
+Filename: pool/omakasui-walker-20260330.1/omakub-walker_20260330.1-1+noble_all.deb
+Size: 1896
+MD5sum: 411b277c7980cfcc96047880c9c5f5e0
+SHA1: ec3ae82380fceccb9443237192c2491965b06a6a
+SHA256: 77c079daa8339786181fde0ec344c8301734ecafa40a6a00e3a45f06c59008f6
+
+Package: omakub-zellij
+Version: 1:0.0.3
+Architecture: all
+Source: omakasui-zellij
+Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
+Installed-Size: 11
+Depends: omakasui-zellij (= 1:0.0.3)
+Section: utils
+Priority: optional
+Homepage: https://github.com/omakasui/omakasui-zellij
+Description: Zellij configuration for Omabuntu/Omakub
+ Provides the omakub-setup-zellij command, which activates the shared
+ omakasui-zellij configuration for the current user.
+Filename: pool/omakasui-zellij-0.0.3/omakub-zellij_0.0.3-1+noble_all.deb
+Size: 2098
+MD5sum: 084cb12487c115a2b8856456097e2214
+SHA1: b52689f9282ee180c637dee9974005eac26ecd3c
+SHA256: fed3f0ac361fcaf8d68e16c3dd1ce1edf05d3af8e5f79edf885e590bd5373a1f
 

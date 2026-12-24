@@ -1,50 +1,27 @@
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA512
 
+Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: resolute-dev
 Components: main
-Date: Sat, 12 Dec 2026 10:21:54 +0000
+Date: Thu, 24 Dec 2026 08:58:28 +0000
 Description: Omabuntu packages
 Label: Omabuntu
 Origin: Omakasui
 Suite: resolute-dev
-MD5Sum:
- af887b0e9a005ab4ee8d0fcccc4ab9c8              189 Release
- 65fabc829ddc97cd092a40d23655c69f            13971 main/binary-amd64/Packages
- 8ba35f249b4d30e15b4a05e4294b3494             4443 main/binary-amd64/Packages.gz
- e788999cfbe10e09ae20d31fe64c3f76             4300 main/binary-amd64/Packages.xz
- 65fabc829ddc97cd092a40d23655c69f            13971 main/binary-arm64/Packages
- 8ba35f249b4d30e15b4a05e4294b3494             4443 main/binary-arm64/Packages.gz
- e788999cfbe10e09ae20d31fe64c3f76             4300 main/binary-arm64/Packages.xz
-SHA1:
- 22905ff982fc0c40079a31b1ff429cc64e39acf5              189 Release
- cc4e1c1e33dd1d5ec72b3fc0d3375049cd014971            13971 main/binary-amd64/Packages
- 3ce22da884a361b76b1493779fc84b2a022688ff             4443 main/binary-amd64/Packages.gz
- 788c7025b571bfef03d4b7eeb6f6550bd6bb24cb             4300 main/binary-amd64/Packages.xz
- cc4e1c1e33dd1d5ec72b3fc0d3375049cd014971            13971 main/binary-arm64/Packages
- 3ce22da884a361b76b1493779fc84b2a022688ff             4443 main/binary-arm64/Packages.gz
- 788c7025b571bfef03d4b7eeb6f6550bd6bb24cb             4300 main/binary-arm64/Packages.xz
 SHA256:
- 983038219aafa363d364b7a7aa485bef208092bc5dae0f59d38db5d746868a4e              189 Release
- 92db924bd928f5cf59e32f1ecee71e501721f2dfd44189a4951d0fb5ac7f48c9            13971 main/binary-amd64/Packages
- d64a2fd47b2b12dbdd7bca469f0de2b06c1673da7bd0dda1c7e1742ea906c53a             4443 main/binary-amd64/Packages.gz
- e947786951263d5e07e21a85f23675c44618edbca0ee6d03eb6ce29a15b3b4fd             4300 main/binary-amd64/Packages.xz
- 92db924bd928f5cf59e32f1ecee71e501721f2dfd44189a4951d0fb5ac7f48c9            13971 main/binary-arm64/Packages
- d64a2fd47b2b12dbdd7bca469f0de2b06c1673da7bd0dda1c7e1742ea906c53a             4443 main/binary-arm64/Packages.gz
- e947786951263d5e07e21a85f23675c44618edbca0ee6d03eb6ce29a15b3b4fd             4300 main/binary-arm64/Packages.xz
-SHA512:
- 48f526ef318bb4839c256f3c1b32951625c9cf2cfdd0d65ec2c0793be48615947cddc5c3dd8a797dbae3e4035be3bf282882adda648944f7e8b6fa3145215737              189 Release
- 255a866d975971fcdd3e0eb0040dab1e8e342c59c1ed8be8e2324b6466b674e55e54262fca267ba1ff9e055210cda433ef5bca7d5440005a98a942012b250687            13971 main/binary-amd64/Packages
- 5ef48e19e239c3ebaf5fcf6bd25cf46933e037e6b6a10659e7e81fe79222569a3e7351d351b0674cc41cab5d9e8da685d946e214008f3f1d80eea59a8f2264ad             4443 main/binary-amd64/Packages.gz
- 2763933564c31b09cf77794730e2b569e61319ebad86606a2c99e77cae80ea0e5f6cb1b257bf8b8525b5fb9e97d71209a6e5c4b3297b0f044d152462311582d6             4300 main/binary-amd64/Packages.xz
- 255a866d975971fcdd3e0eb0040dab1e8e342c59c1ed8be8e2324b6466b674e55e54262fca267ba1ff9e055210cda433ef5bca7d5440005a98a942012b250687            13971 main/binary-arm64/Packages
- 5ef48e19e239c3ebaf5fcf6bd25cf46933e037e6b6a10659e7e81fe79222569a3e7351d351b0674cc41cab5d9e8da685d946e214008f3f1d80eea59a8f2264ad             4443 main/binary-arm64/Packages.gz
- 2763933564c31b09cf77794730e2b569e61319ebad86606a2c99e77cae80ea0e5f6cb1b257bf8b8525b5fb9e97d71209a6e5c4b3297b0f044d152462311582d6             4300 main/binary-arm64/Packages.xz
+ 55acf66683d17f7c811e439891bc701137c414a10b7a0c74ddf6a8380c8b4a4f             3327 Release
+ cc90a02a76e01188f2de438de03b9490dad5ae4433aecebc228dd12a830201ef            13971 main/binary-amd64/Packages
+ e65436ad41430e11ee14e79eea6fdf380f4efc1cc41062774a04799a743b0315             4437 main/binary-amd64/Packages.gz
+ 0b674baa37436bdf928818180ff8f72ad9a01fa348d5bab615a7e9ce36fbbb86             4288 main/binary-amd64/Packages.xz
+ cc90a02a76e01188f2de438de03b9490dad5ae4433aecebc228dd12a830201ef            13971 main/binary-arm64/Packages
+ e65436ad41430e11ee14e79eea6fdf380f4efc1cc41062774a04799a743b0315             4437 main/binary-arm64/Packages.gz
+ 0b674baa37436bdf928818180ff8f72ad9a01fa348d5bab615a7e9ce36fbbb86             4288 main/binary-arm64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQQsMt+s59QvVUAxZknlP1HLTV4G3wUCax0gQgAKCRDlP1HLTV4G
-3zTDAP9lUzZ3wLlTgdu40FK4lJVHfY+WhN90c7fS0WZIAHou+QEAt8SI6hFsNSFS
-x6L4jRJVWpJDl8C1a4lhfiO7eyyBtAE=
-=Mqm7
+iHUEARYKAB0WIQQsMt+s59QvVUAxZknlP1HLTV4G3wUCayzetAAKCRDlP1HLTV4G
+3yuYAP9TG/PmrwlDlSSHiSEUqQUVSP0Gq0ee5mYCpHTP3vA/8gEAjQmo0ofIUNvg
+SilPceYMjaNGNH0VZ8zQDUABbVlfbwk=
+=y1j8
 -----END PGP SIGNATURE-----

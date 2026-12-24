@@ -1,36 +1,69 @@
-Package: omakasui-walker
-Version: 20260330.1
+Package: omadeb
+Version: 0.2.0+trixie
 Architecture: all
-Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 4
-Depends: walker, elephant, elephant-desktopapplications, elephant-calc, elephant-clipboard, elephant-files, elephant-menus, elephant-providerlist, elephant-runner, elephant-symbols, elephant-todo, elephant-unicode, elephant-websearch, walker (>= 2.16.1-omakasui1), elephant (>= 2.21.0)
-Section: utils
+Source: omakasui-settings
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: omadeb-settings (= 0.2.0+trixie), omadeb-gnome | omadeb-desktop
+Recommends: omadeb-configs, omadeb-docker, omadeb-gdm | omadeb-login, omadeb-plymouth
+Section: metapackages
 Priority: optional
-Homepage: https://github.com/omakasui/omakasui
-Description: Omakasui metapackage for walker and elephant providers. Installs walker, elephant, and all elephant provider packages in one shot.
- .
-Filename: pool/omakasui-walker-20260330.1/omakasui-walker_20260330.1_debian13_all.deb
-Size: 706
-MD5sum: 2c591af8f32f1c24a5ea2c4303288ea0
-SHA1: d86e37d56468fd5cddafde2cc7ebf56500a6dd6c
-SHA256: fffed6c6adf1b9b9477a857a350dc520e031bbfe1850d04412caa6ea3c2f1d82
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Omadeb, an omakase Debian setup for developers
+ Installs the Omadeb system settings and its desktop module. The boot and login
+ modules, Docker and the default configuration are recommended: each can be
+ removed or replaced without breaking the rest.
+Filename: pool/omakasui-packages/settings/v0.2.0/omadeb_0.2.0+trixie_all.deb
+Size: 2684
+MD5sum: 04572f21603ef3e00ceeb76aba6327b6
+SHA1: 84da764a6a00919a26c794a5aa9ef90a86982f97
+SHA256: 3142419074cfd0a1d1968186163a710d23163a577eb5d323ca2f3c805aacebbb
 
-Package: omadeb-walker
-Version: 20260330.1-1+trixie
+Package: omadeb-base
+Version: 0.2.0+trixie
 Architecture: all
-Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 4
-Depends: walker, elephant, elephant-desktopapplications, elephant-calc, elephant-clipboard, elephant-files, elephant-menus, elephant-providerlist, elephant-runner, elephant-symbols, elephant-todo, elephant-unicode, elephant-websearch
-Section: utils
+Source: omakasui-settings
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: omadeb-settings (= 0.2.0+trixie)
+Section: oldlibs
 Priority: optional
-Homepage: https://github.com/omakasui/omakasui
-Description: Omakasui metapackage for walker and elephant providers.
- Installs walker, elephant, and all elephant provider packages in one shot.
-Filename: pool/omakasui-walker-20260330.1/omadeb-walker_20260330.1-1+trixie_all.deb
-Size: 1902
-MD5sum: 7d80d94d057e1e6dce74a34bd7bdc3c4
-SHA1: a8c46ffef2d1bc86638d6904a9be3279b8e3b012
-SHA256: 5f43f48a04786e8dffab7d734759c6096b19dc173724fa512aa2063a162f912a
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: transitional package for omadeb-settings
+ omadeb-base became omadeb-settings, which holds only the system settings.
+ This package can be removed.
+Filename: pool/omakasui-packages/settings/v0.2.0/omadeb-base_0.2.0+trixie_all.deb
+Size: 2552
+MD5sum: 348378137b36ca19c2560c7cc61e975d
+SHA1: b0c125d288dbcd3bb61d532b0282e9d8e9c19007
+SHA256: 3d301ec503153641cdd78ee555d8b83ae1fae2760720ee9f265203e752ffa11e
+
+Package: omadeb-configs
+Version: 0.3.0+trixie
+Architecture: all
+Source: omakasui-configs
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 135
+Recommends: bash-completion, xdg-user-dirs
+Section: misc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Default configuration for Omadeb
+ Defaults for the shell and the terminal and command-line apps of Omadeb,
+ in /usr/share/omadeb-configs/home. omadeb-config-seed copies each one into
+ home where the file is missing; from then on the copy is the user's, and
+ removing the package leaves it working.
+ .
+ Also an XDG layer with default applications, user directories, the default
+ terminal and desktop entries, which files in home override.
+Filename: pool/omakasui-packages/configs/v0.3.0/omadeb-configs_0.3.0+trixie_all.deb
+Size: 35292
+MD5sum: de3c696161e6b11424f5db1344b022b8
+SHA1: 91934834622df743e7128b781a0b4718082c0f28
+SHA256: 01ca049036c9aa6607d68e4605da1c59daec1696863160e5aa4f1b1beef01bfe
 
 Package: omadeb-devtools
 Version: 0.0.3
@@ -50,133 +83,30 @@ MD5sum: 1ab2d56be0f6197395a8de6ca5135c8b
 SHA1: 27c3ed4eb42030c363dfeef290c6b6713e915436
 SHA256: a6d8a96e4b77ed4ab1b44b18871fbc6dabdf41c6a56422a092478e9ebc09908e
 
-Package: omakasui-nvim
-Version: 1:0.0.4
+Package: omadeb-docker
+Version: 0.1.1+trixie
 Architecture: all
-Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
-Installed-Size: 135028
-Depends: nvim, git, gum, xdg-utils
-Breaks: omadeb-nvim (<< 1:0.0.2~), omakub-nvim (<< 1:0.0.2~)
-Replaces: omadeb-nvim (<< 1:0.0.2~), omakub-nvim (<< 1:0.0.2~)
-Section: editors
+Source: omakasui-docker
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 17
+Depends: docker-ce | docker.io, init-system-helpers
+Recommends: docker-buildx-plugin | docker-buildx, docker-compose-plugin | docker-compose-v2 | docker-compose, lazydocker, ufw-docker
+Section: admin
 Priority: optional
 Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-nvim
-Description: Pre-built LazyVim configuration (shared payload)
- Installs pre-cached LazyVim config and plugins to /usr/share/omakasui-nvim,
- plus the shared setup script. Install omakub-nvim or omadeb-nvim to get the
- project-specific setup command.
-Filename: pool/omakasui-nvim-0.0.4/omakasui-nvim_0.0.4-1+trixie_all.deb
-Size: 78406112
-MD5sum: ef098ce0862f66f848cad11b1423021c
-SHA1: 1d3b26f527ef70479127e4ec6aeabc225e0698b1
-SHA256: 9b7436a9607c7bdac9e080e490cacd7c50805daf4b85de64cc47b56ee188ec50
-
-Package: omadeb-nvim
-Version: 1:0.0.4
-Architecture: all
-Source: omakasui-nvim
-Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
-Installed-Size: 12
-Depends: omakasui-nvim (= 1:0.0.4)
-Section: editors
-Priority: optional
-Homepage: https://github.com/omakasui/omakasui-nvim
-Description: Pre-built LazyVim configuration for Omadeb
- Provides the omadeb-setup-nvim command, which activates the shared
- omakasui-nvim payload for the current user.
-Filename: pool/omakasui-nvim-0.0.4/omadeb-nvim_0.0.4-1+trixie_all.deb
-Size: 2920
-MD5sum: 98f011bd214bd9a40097687fecb44ef3
-SHA1: c5b45ff2938b3bc9a9477a7580b814e247d4b512
-SHA256: 50babcdb96572964d0c8973e12d9f756c30b9cc53663b753b909c17c6fe89236
-
-Package: omakasui-zellij
-Version: 1:0.0.3
-Architecture: all
-Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
-Installed-Size: 29
-Depends: zellij, gum
-Section: utils
-Priority: optional
-Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-zellij
-Description: Zellij configuration (shared payload)
- Installs the omakub-based zellij configuration to /usr/share/omakasui-zellij,
- plus the shared setup script. Install omakub-zellij or omadeb-zellij to get
- the project-specific setup command.
-Filename: pool/omakasui-zellij-0.0.3/omakasui-zellij_0.0.3-1+trixie_all.deb
-Size: 6200
-MD5sum: 2a1636950567f1176d8b8819883e0632
-SHA1: 7e90640de7a1a40bf8a69b503c7ec40b26c3a916
-SHA256: d0f430b664d929e93e0a8cfcf79eb791b680feb65c687ab6d537dbcded9aff17
-
-Package: omadeb-zellij
-Version: 1:0.0.3
-Architecture: all
-Source: omakasui-zellij
-Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
-Installed-Size: 11
-Depends: omakasui-zellij (= 1:0.0.3)
-Section: utils
-Priority: optional
-Homepage: https://github.com/omakasui/omakasui-zellij
-Description: Zellij configuration for Omadeb
- Provides the omadeb-setup-zellij command, which activates the shared
- omakasui-zellij configuration for the current user.
-Filename: pool/omakasui-zellij-0.0.3/omadeb-zellij_0.0.3-1+trixie_all.deb
-Size: 2196
-MD5sum: ba025354b0e3ee26058064aba6e676ae
-SHA1: 014e44ed47529560beb658ceb4067db2becdd879
-SHA256: 5c59ac6e90b6d0851fa0fd59bbc7a593640b7afafa964c2d0a45b6959fe24d7e
-
-Package: omakasui-devtools
-Version: 0.0.3
-Architecture: all
-Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
-Installed-Size: 59
-Depends: jq, imagemagick, python3-pil
-Recommends: bash-completion
-Breaks: omadeb-devtools (<< 0.0.3~), omakub-devtools (<< 0.0.3~)
-Replaces: omadeb-devtools (<< 0.0.3~), omakub-devtools (<< 0.0.3~)
-Section: devel
-Priority: optional
-Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-devtools
-Description: Development tooling for Omakasui environments (shared payload)
- Provides the devtools command-line dispatcher and helper scripts used by
- developers working across Omakasui environments: theme asset generation,
- preview formatting, and related build tooling. Install omakub-devtools or
- omadeb-devtools to get the project-specific command name.
- Not intended for end-user installation.
-Filename: pool/omakasui-devtools-0.0.3/omakasui-devtools_0.0.3-1+trixie_all.deb
-Size: 11760
-MD5sum: d1da05dfdbb7d4e09f4a596ad5e3a6e3
-SHA1: 4f2c06a25dbb2a49e2ff3f65c3eb118c61006f31
-SHA256: dbb9c858e36d7e2eb5cf4c780936ff68d21a9512bc931881036fb2fd12dc65ad
-
-Package: omakasui-core-archive-keyring
-Version: 1.2.1
-Architecture: all
-Source: omakasui-archive-keyring
-Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
-Installed-Size: 21
-Depends: omakasui-archive-keyring (>= 1.2.0)
-Breaks: omakasui-archive-keyring (<< 1.1.0)
-Replaces: omakasui-archive-keyring (<< 1.1.0)
-Section: misc
-Priority: optional
-Multi-Arch: foreign
-Homepage: https://github.com/omakasui/keyrings
-Description: GPG keyring and APT source for the Omakasui core repository
- Provides the public key used to authenticate packages from
- core.omakasui.org, installed as /usr/share/keyrings/omakasui-core.gpg,
- and the matching source /etc/apt/sources.list.d/omakasui-core.sources.
-Filename: pool/omakasui-core-archive-keyring-1.2.1/omakasui-core-archive-keyring_1.2.1-1+trixie_all.deb
-Size: 3656
-MD5sum: 95e714d2855a87f3e946b296f35aad5c
-SHA1: 1eef557f29ec959fb10e02154b5c72e02432bfb5
-SHA256: 1e689a666031fc88bb1e2a228f4a48383048460b13caa1f61ef53662853c604a
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: Docker settings for Omadeb
+ Capped container logs and Docker started on demand by its socket instead
+ of at boot.
+ .
+ Nobody joins the docker group, which is root-equivalent: Docker runs
+ through sudo or polkit. Sudoless Docker is an explicit choice, behind a
+ warning: omadeb setup sudoless-docker.
+Filename: pool/omakasui-packages/docker/v0.1.1/omadeb-docker_0.1.1+trixie_all.deb
+Size: 3260
+MD5sum: 026beafa81dc8feabfa69951cd5d5144
+SHA1: e26f4e0297c8e30c406c8dddf0a745099405da9e
+SHA256: 823b98d3e9dd07089eb654f4a36d9aaf3c3f2d3825b3473c528a581c00f94f90
 
 Package: omadeb-gdm
 Version: 0.1.0+trixie
@@ -225,6 +155,25 @@ MD5sum: 7c5d9c2fa6665123502877c70ca4328d
 SHA1: f04f12f46ea8d8b748613361e23f7245973b07cf
 SHA256: 8a7b2f00948b39fe4963dd90619c9ead316d44f355fcf3a7f185594c5a56aa27
 
+Package: omadeb-nvim
+Version: 1:0.0.4
+Architecture: all
+Source: omakasui-nvim
+Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
+Installed-Size: 12
+Depends: omakasui-nvim (= 1:0.0.4)
+Section: editors
+Priority: optional
+Homepage: https://github.com/omakasui/omakasui-nvim
+Description: Pre-built LazyVim configuration for Omadeb
+ Provides the omadeb-setup-nvim command, which activates the shared
+ omakasui-nvim payload for the current user.
+Filename: pool/omakasui-nvim-0.0.4/omadeb-nvim_0.0.4-1+trixie_all.deb
+Size: 2920
+MD5sum: 98f011bd214bd9a40097687fecb44ef3
+SHA1: c5b45ff2938b3bc9a9477a7580b814e247d4b512
+SHA256: 50babcdb96572964d0c8973e12d9f756c30b9cc53663b753b909c17c6fe89236
+
 Package: omadeb-plymouth
 Version: 0.1.0+trixie
 Architecture: all
@@ -247,78 +196,6 @@ Size: 2196
 MD5sum: 306eb5cbe31338fe8afb99518a596b2a
 SHA1: 86036ebde7d44fb90a2091a789b9a7660bc3a190
 SHA256: b8ade30ffdfd08ca64cb06f058b569ef6d61c7f30168f0c8fe754674ca37e015
-
-Package: omadeb-configs
-Version: 0.3.0+trixie
-Architecture: all
-Source: omakasui-configs
-Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Installed-Size: 135
-Recommends: bash-completion, xdg-user-dirs
-Section: misc
-Priority: optional
-Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-packages
-Description: Default configuration for Omadeb
- Defaults for the shell and the terminal and command-line apps of Omadeb,
- in /usr/share/omadeb-configs/home. omadeb-config-seed copies each one into
- home where the file is missing; from then on the copy is the user's, and
- removing the package leaves it working.
- .
- Also an XDG layer with default applications, user directories, the default
- terminal and desktop entries, which files in home override.
-Filename: pool/omakasui-packages/configs/v0.3.0/omadeb-configs_0.3.0+trixie_all.deb
-Size: 35292
-MD5sum: de3c696161e6b11424f5db1344b022b8
-SHA1: 91934834622df743e7128b781a0b4718082c0f28
-SHA256: 01ca049036c9aa6607d68e4605da1c59daec1696863160e5aa4f1b1beef01bfe
-
-Package: omadeb-docker
-Version: 0.1.1+trixie
-Architecture: all
-Source: omakasui-docker
-Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Installed-Size: 17
-Depends: docker-ce | docker.io, init-system-helpers
-Recommends: docker-buildx-plugin | docker-buildx, docker-compose-plugin | docker-compose-v2 | docker-compose, lazydocker, ufw-docker
-Section: admin
-Priority: optional
-Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-packages
-Description: Docker settings for Omadeb
- Capped container logs and Docker started on demand by its socket instead
- of at boot.
- .
- Nobody joins the docker group, which is root-equivalent: Docker runs
- through sudo or polkit. Sudoless Docker is an explicit choice, behind a
- warning: omadeb setup sudoless-docker.
-Filename: pool/omakasui-packages/docker/v0.1.1/omadeb-docker_0.1.1+trixie_all.deb
-Size: 3260
-MD5sum: 026beafa81dc8feabfa69951cd5d5144
-SHA1: e26f4e0297c8e30c406c8dddf0a745099405da9e
-SHA256: 823b98d3e9dd07089eb654f4a36d9aaf3c3f2d3825b3473c528a581c00f94f90
-
-Package: omadeb
-Version: 0.2.0+trixie
-Architecture: all
-Source: omakasui-settings
-Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Installed-Size: 9
-Depends: omadeb-settings (= 0.2.0+trixie), omadeb-gnome | omadeb-desktop
-Recommends: omadeb-configs, omadeb-docker, omadeb-gdm | omadeb-login, omadeb-plymouth
-Section: metapackages
-Priority: optional
-Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-packages
-Description: Omadeb, an omakase Debian setup for developers
- Installs the Omadeb system settings and its desktop module. The boot and login
- modules, Docker and the default configuration are recommended: each can be
- removed or replaced without breaking the rest.
-Filename: pool/omakasui-packages/settings/v0.2.0/omadeb_0.2.0+trixie_all.deb
-Size: 2684
-MD5sum: 04572f21603ef3e00ceeb76aba6327b6
-SHA1: 84da764a6a00919a26c794a5aa9ef90a86982f97
-SHA256: 3142419074cfd0a1d1968186163a710d23163a577eb5d323ca2f3c805aacebbb
 
 Package: omadeb-settings
 Version: 0.2.0+trixie
@@ -345,23 +222,146 @@ MD5sum: dcfd066dea412b094567a46e45e3869c
 SHA1: 0e602e6f3bc56dcd14874d8ecf2cda3723cf4b88
 SHA256: e69172d37ce382345a577510ab5291a4f18f90a63fcd7c6c87be3b031869c2ca
 
-Package: omadeb-base
-Version: 0.2.0+trixie
+Package: omadeb-walker
+Version: 20260330.1-1+trixie
 Architecture: all
-Source: omakasui-settings
-Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Installed-Size: 9
-Depends: omadeb-settings (= 0.2.0+trixie)
-Section: oldlibs
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 4
+Depends: walker, elephant, elephant-desktopapplications, elephant-calc, elephant-clipboard, elephant-files, elephant-menus, elephant-providerlist, elephant-runner, elephant-symbols, elephant-todo, elephant-unicode, elephant-websearch
+Section: utils
+Priority: optional
+Homepage: https://github.com/omakasui/omakasui
+Description: Omakasui metapackage for walker and elephant providers.
+ Installs walker, elephant, and all elephant provider packages in one shot.
+Filename: pool/omakasui-walker-20260330.1/omadeb-walker_20260330.1-1+trixie_all.deb
+Size: 1902
+MD5sum: 7d80d94d057e1e6dce74a34bd7bdc3c4
+SHA1: a8c46ffef2d1bc86638d6904a9be3279b8e3b012
+SHA256: 5f43f48a04786e8dffab7d734759c6096b19dc173724fa512aa2063a162f912a
+
+Package: omadeb-zellij
+Version: 1:0.0.3
+Architecture: all
+Source: omakasui-zellij
+Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
+Installed-Size: 11
+Depends: omakasui-zellij (= 1:0.0.3)
+Section: utils
+Priority: optional
+Homepage: https://github.com/omakasui/omakasui-zellij
+Description: Zellij configuration for Omadeb
+ Provides the omadeb-setup-zellij command, which activates the shared
+ omakasui-zellij configuration for the current user.
+Filename: pool/omakasui-zellij-0.0.3/omadeb-zellij_0.0.3-1+trixie_all.deb
+Size: 2196
+MD5sum: ba025354b0e3ee26058064aba6e676ae
+SHA1: 014e44ed47529560beb658ceb4067db2becdd879
+SHA256: 5c59ac6e90b6d0851fa0fd59bbc7a593640b7afafa964c2d0a45b6959fe24d7e
+
+Package: omakasui-core-archive-keyring
+Version: 1.2.1
+Architecture: all
+Source: omakasui-archive-keyring
+Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
+Installed-Size: 21
+Depends: omakasui-archive-keyring (>= 1.2.0)
+Breaks: omakasui-archive-keyring (<< 1.1.0)
+Replaces: omakasui-archive-keyring (<< 1.1.0)
+Section: misc
 Priority: optional
 Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-packages
-Description: transitional package for omadeb-settings
- omadeb-base became omadeb-settings, which holds only the system settings.
- This package can be removed.
-Filename: pool/omakasui-packages/settings/v0.2.0/omadeb-base_0.2.0+trixie_all.deb
-Size: 2552
-MD5sum: 348378137b36ca19c2560c7cc61e975d
-SHA1: b0c125d288dbcd3bb61d532b0282e9d8e9c19007
-SHA256: 3d301ec503153641cdd78ee555d8b83ae1fae2760720ee9f265203e752ffa11e
+Homepage: https://github.com/omakasui/keyrings
+Description: GPG keyring and APT source for the Omakasui core repository
+ Provides the public key used to authenticate packages from
+ core.omakasui.org, installed as /usr/share/keyrings/omakasui-core.gpg,
+ and the matching source /etc/apt/sources.list.d/omakasui-core.sources.
+Filename: pool/omakasui-core-archive-keyring-1.2.1/omakasui-core-archive-keyring_1.2.1-1+trixie_all.deb
+Size: 3656
+MD5sum: 95e714d2855a87f3e946b296f35aad5c
+SHA1: 1eef557f29ec959fb10e02154b5c72e02432bfb5
+SHA256: 1e689a666031fc88bb1e2a228f4a48383048460b13caa1f61ef53662853c604a
+
+Package: omakasui-devtools
+Version: 0.0.3
+Architecture: all
+Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
+Installed-Size: 59
+Depends: jq, imagemagick, python3-pil
+Recommends: bash-completion
+Breaks: omadeb-devtools (<< 0.0.3~), omakub-devtools (<< 0.0.3~)
+Replaces: omadeb-devtools (<< 0.0.3~), omakub-devtools (<< 0.0.3~)
+Section: devel
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-devtools
+Description: Development tooling for Omakasui environments (shared payload)
+ Provides the devtools command-line dispatcher and helper scripts used by
+ developers working across Omakasui environments: theme asset generation,
+ preview formatting, and related build tooling. Install omakub-devtools or
+ omadeb-devtools to get the project-specific command name.
+ Not intended for end-user installation.
+Filename: pool/omakasui-devtools-0.0.3/omakasui-devtools_0.0.3-1+trixie_all.deb
+Size: 11760
+MD5sum: d1da05dfdbb7d4e09f4a596ad5e3a6e3
+SHA1: 4f2c06a25dbb2a49e2ff3f65c3eb118c61006f31
+SHA256: dbb9c858e36d7e2eb5cf4c780936ff68d21a9512bc931881036fb2fd12dc65ad
+
+Package: omakasui-nvim
+Version: 1:0.0.4
+Architecture: all
+Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
+Installed-Size: 135028
+Depends: nvim, git, gum, xdg-utils
+Breaks: omadeb-nvim (<< 1:0.0.2~), omakub-nvim (<< 1:0.0.2~)
+Replaces: omadeb-nvim (<< 1:0.0.2~), omakub-nvim (<< 1:0.0.2~)
+Section: editors
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-nvim
+Description: Pre-built LazyVim configuration (shared payload)
+ Installs pre-cached LazyVim config and plugins to /usr/share/omakasui-nvim,
+ plus the shared setup script. Install omakub-nvim or omadeb-nvim to get the
+ project-specific setup command.
+Filename: pool/omakasui-nvim-0.0.4/omakasui-nvim_0.0.4-1+trixie_all.deb
+Size: 78406112
+MD5sum: ef098ce0862f66f848cad11b1423021c
+SHA1: 1d3b26f527ef70479127e4ec6aeabc225e0698b1
+SHA256: 9b7436a9607c7bdac9e080e490cacd7c50805daf4b85de64cc47b56ee188ec50
+
+Package: omakasui-walker
+Version: 20260330.1
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 4
+Depends: walker, elephant, elephant-desktopapplications, elephant-calc, elephant-clipboard, elephant-files, elephant-menus, elephant-providerlist, elephant-runner, elephant-symbols, elephant-todo, elephant-unicode, elephant-websearch, walker (>= 2.16.1-omakasui1), elephant (>= 2.21.0)
+Section: utils
+Priority: optional
+Homepage: https://github.com/omakasui/omakasui
+Description: Omakasui metapackage for walker and elephant providers. Installs walker, elephant, and all elephant provider packages in one shot.
+ .
+Filename: pool/omakasui-walker-20260330.1/omakasui-walker_20260330.1_debian13_all.deb
+Size: 706
+MD5sum: 2c591af8f32f1c24a5ea2c4303288ea0
+SHA1: d86e37d56468fd5cddafde2cc7ebf56500a6dd6c
+SHA256: fffed6c6adf1b9b9477a857a350dc520e031bbfe1850d04412caa6ea3c2f1d82
+
+Package: omakasui-zellij
+Version: 1:0.0.3
+Architecture: all
+Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
+Installed-Size: 29
+Depends: zellij, gum
+Section: utils
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-zellij
+Description: Zellij configuration (shared payload)
+ Installs the omakub-based zellij configuration to /usr/share/omakasui-zellij,
+ plus the shared setup script. Install omakub-zellij or omadeb-zellij to get
+ the project-specific setup command.
+Filename: pool/omakasui-zellij-0.0.3/omakasui-zellij_0.0.3-1+trixie_all.deb
+Size: 6200
+MD5sum: 2a1636950567f1176d8b8819883e0632
+SHA1: 7e90640de7a1a40bf8a69b503c7ec40b26c3a916
+SHA256: d0f430b664d929e93e0a8cfcf79eb791b680feb65c687ab6d537dbcded9aff17
 
