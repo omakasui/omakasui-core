@@ -2,16 +2,16 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: noble-dev
 Components: main
-Date: Thu, 24 Dec 2026 08:58:28 +0000
+Date: Thu, 24 Dec 2026 10:18:11 +0000
 Description: Omabuntu packages
 Label: Omabuntu
 Origin: Omakasui
 Suite: noble-dev
 SHA256:
- 6bef8eed96fe00b2736175ca2d5898250642a98d61cd9cfce40cc22c9517f104             3321 Release
- c7a4c3448d6355713a2d5d9232c099a29b8b7759648f36b24271cc03254b905c            14790 main/binary-amd64/Packages
- 7fb86a0c7efe7852df70116b36d0400da8bd2aba7affdc21f0f2f312891ca478             4589 main/binary-amd64/Packages.gz
- 698177c5c3e376268e20e9890449fae5b5627b48b693612b4b62dd0d416d8709             4432 main/binary-amd64/Packages.xz
- c7a4c3448d6355713a2d5d9232c099a29b8b7759648f36b24271cc03254b905c            14790 main/binary-arm64/Packages
- 7fb86a0c7efe7852df70116b36d0400da8bd2aba7affdc21f0f2f312891ca478             4589 main/binary-arm64/Packages.gz
- 698177c5c3e376268e20e9890449fae5b5627b48b693612b4b62dd0d416d8709             4432 main/binary-arm64/Packages.xz
+ 2f0b1800c63d3f9d96f320cdf148653765bee1ec0ccc083a04c16049ea1aa05b              975 Release
+ 30161876677416b418a2f508bd3f0396c58d1d9ec160e4d72d6fd41f91d609ad            15010 main/binary-amd64/Packages
+ 7f6d5460dafe1e5364316c3a2f646eaa7494f08140b3ef2e42e4d897b1b96f9e             4780 main/binary-amd64/Packages.gz
+ e0d09242adaaaaed5b44aca5b122230ac017f05d052212968148de022e987c18             4608 main/binary-amd64/Packages.xz
+ 30161876677416b418a2f508bd3f0396c58d1d9ec160e4d72d6fd41f91d609ad            15010 main/binary-arm64/Packages
+ 7f6d5460dafe1e5364316c3a2f646eaa7494f08140b3ef2e42e4d897b1b96f9e             4780 main/binary-arm64/Packages.gz
+ e0d09242adaaaaed5b44aca5b122230ac017f05d052212968148de022e987c18             4608 main/binary-arm64/Packages.xz

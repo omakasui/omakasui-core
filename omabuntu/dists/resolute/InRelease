@@ -5,13 +5,13 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: resolute
 Components: main
-Date: Thu, 24 Dec 2026 08:58:28 +0000
+Date: Thu, 24 Dec 2026 10:18:11 +0000
 Description: Omabuntu packages
 Label: Omabuntu
 Origin: Omakasui
 Suite: resolute
 SHA256:
- 5874e2850b273c71a7d4f362e5d4cba18c6778428600d711d3d1f6f21704bb60             3319 Release
+ 7d3d936c2d605e943583d20dd68d9adfefde1150112652d6da34c3a5754955c2              973 Release
  cc90a02a76e01188f2de438de03b9490dad5ae4433aecebc228dd12a830201ef            13971 main/binary-amd64/Packages
  e65436ad41430e11ee14e79eea6fdf380f4efc1cc41062774a04799a743b0315             4437 main/binary-amd64/Packages.gz
  0b674baa37436bdf928818180ff8f72ad9a01fa348d5bab615a7e9ce36fbbb86             4288 main/binary-amd64/Packages.xz
@@ -20,8 +20,8 @@ SHA256:
  0b674baa37436bdf928818180ff8f72ad9a01fa348d5bab615a7e9ce36fbbb86             4288 main/binary-arm64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQQsMt+s59QvVUAxZknlP1HLTV4G3wUCayzetAAKCRDlP1HLTV4G
-31AMAQCCOceshhDAlDXpKuN8dLoQZLkrttX2WKsbIHlIDtwJlQD9F29WGXSYnpUv
-Jk+NUbf30jO38Q/0K/awhU/h7W4zsQ4=
-=dQzL
+iHUEARYKAB0WIQQsMt+s59QvVUAxZknlP1HLTV4G3wUCayzxYwAKCRDlP1HLTV4G
+35j+AP93d2Mpt7swnbXsLVViKBEoeJi4PYVVpem5SN7e0c9aYgEAsw1qLZg1pShP
+B4FfPN7Wu3H6QaeTUlUM2zpU2amwmQI=
+=lRFC
 -----END PGP SIGNATURE-----

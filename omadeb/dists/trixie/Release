@@ -2,13 +2,13 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: trixie
 Components: main
-Date: Thu, 24 Dec 2026 08:58:27 +0000
+Date: Thu, 24 Dec 2026 10:18:11 +0000
 Description: Omadeb packages
 Label: Omadeb
 Origin: Omakasui
 Suite: trixie
 SHA256:
- f5ece4a2aed688b821333f21e82694fd1e4855e89a378182275f1e0bf58bc91e             3311 Release
+ 2d59970fa4516f9d3275f6e4cbadb4b9a9d13357e5102a509c4e5e233bc1f853              965 Release
  d086f891b962a22d4c4b76c08cbf232e735932165f3f86939df042a61a7565f7            14799 main/binary-amd64/Packages
  e52c6e558520affe1d3576dbde8c50d0ddfa26de1b760fb48f90109358393c4c             4590 main/binary-amd64/Packages.gz
  1ae12e3ad54baf66bd81b4a1da2b110ca2d635b2ccc0b6bfd0b75ddf1df9c05b             4408 main/binary-amd64/Packages.xz

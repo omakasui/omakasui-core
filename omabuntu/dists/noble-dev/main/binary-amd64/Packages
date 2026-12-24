@@ -1,25 +1,26 @@
 Package: omakasui-core-archive-keyring
-Version: 1.2.1
+Version: 1.3.0+noble
 Architecture: all
-Source: omakasui-archive-keyring
-Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
 Installed-Size: 21
-Depends: omakasui-archive-keyring (>= 1.2.0)
+Recommends: omakasui-archive-keyring
 Breaks: omakasui-archive-keyring (<< 1.1.0)
 Replaces: omakasui-archive-keyring (<< 1.1.0)
 Section: misc
 Priority: optional
 Multi-Arch: foreign
-Homepage: https://github.com/omakasui/keyrings
-Description: GPG keyring and APT source for the Omakasui core repository
- Provides the public key used to authenticate packages from
- core.omakasui.org, installed as /usr/share/keyrings/omakasui-core.gpg,
- and the matching source /etc/apt/sources.list.d/omakasui-core.sources.
-Filename: pool/omakasui-core-archive-keyring-1.2.1/omakasui-core-archive-keyring_1.2.1-1+noble_all.deb
-Size: 3578
-MD5sum: b77a82559370b076bc5241981386a53f
-SHA1: b26a95d32adc8d8c99d2a37a2f9dde000ca534ae
-SHA256: 97a1a26667fc6e45ef2ebfce01afcde6c130c8257c5c3d55de467db03a2e1bc1
+Homepage: https://github.com/omakasui/omakasui-core
+Description: keyring and APT source of core.omakasui.org
+ The key that signs the packages of Omabuntu and Omadeb, and the APT source of
+ core.omakasui.org for this system.
+ .
+ Some of those packages need software from packages.omakasui.org, whose keyring
+ is omakasui-archive-keyring.
+Filename: pool/core-archive-keyring/v1.3.0/omakasui-core-archive-keyring_1.3.0+noble_all.deb
+Size: 3382
+MD5sum: e373ca76c1058d0b36a101dbbd70f3df
+SHA1: 1e9e68ee092b0e004a249d6c6117164cdd955d11
+SHA256: e02271edc8b29796da0a913ccd2b5240c48d529c6be1d92041a8b6c66fc3c2e7
 
 Package: omakasui-devtools
 Version: 0.0.3
@@ -148,16 +149,16 @@ SHA1: 86596da3455fca7fb847cd04e7e978ac22b35c0c
 SHA256: 0d1f606cbfb2212104f601c4503315f1dd185427b74c85328218614bd6b82d1d
 
 Package: omakub-configs
-Version: 0.3.0+noble
+Version: 0.4.0+noble
 Architecture: all
 Source: omakasui-configs
 Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Installed-Size: 135
+Installed-Size: 149
 Recommends: bash-completion, xdg-user-dirs
 Section: misc
 Priority: optional
 Multi-Arch: foreign
-Homepage: https://github.com/omakasui/omakasui-packages
+Homepage: https://github.com/omakasui/omakasui-core
 Description: Default configuration for Omabuntu
  Defaults for the shell and the terminal and command-line apps of Omabuntu,
  in /usr/share/omakub-configs/home. omakub-config-seed copies each one into
@@ -166,29 +167,34 @@ Description: Default configuration for Omabuntu
  .
  Also an XDG layer with default applications, user directories, the default
  terminal and desktop entries, which files in home override.
-Filename: pool/omakasui-packages/configs/v0.3.0/omakub-configs_0.3.0+noble_all.deb
-Size: 36170
-MD5sum: 31997f7abe8941b4f7c3c204cf4598bb
-SHA1: 40102a30e5646070bff8e7bcbeb5180a910896d7
-SHA256: 32178c1c2edb930e81f7bcd052132b0401a3519d58497d18afa4131c7e8b0b3e
+Filename: pool/configs/v0.4.0/omakub-configs_0.4.0+noble_all.deb
+Size: 38960
+MD5sum: c50426dd1a2cc19bdc333e7fa56487ba
+SHA1: 1e5799b6ec18a9f4d17add8bd4971c52d2845723
+SHA256: fc4f525474a89ff8ed07d8a2c434d325450c3eec077089427237cf0dfca4ae14
 
 Package: omakub-devtools
-Version: 0.0.3
+Version: 0.1.0+noble
 Architecture: all
 Source: omakasui-devtools
-Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
-Installed-Size: 11
-Depends: omakasui-devtools (= 0.0.3)
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 59
+Depends: imagemagick, jq, python3-pil
+Recommends: bash-completion
+Replaces: omakasui-devtools
 Section: devel
 Priority: optional
-Homepage: https://github.com/omakasui/omakasui-devtools
-Description: Development tooling for Omabuntu environments
- Provides the omakub-devtools command. Not intended for end-user installation.
-Filename: pool/omakasui-devtools-0.0.3/omakub-devtools_0.0.3-1+noble_all.deb
-Size: 2280
-MD5sum: 09f7cbe10891947f240183596a07b662
-SHA1: 5edd660316ef0bae3448d60e8e3dfd8240698355
-SHA256: 8212bf41e27309acb62a9f9d4f33374bb4e6e6c3d0d96b97140086b880498b48
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-core
+Description: Development tools for Omabuntu
+ omakub-devtools generates and formats the images of the themes: backgrounds,
+ logos, boot screens and previews. For who works on Omabuntu, not for who uses
+ it.
+Filename: pool/devtools/v0.1.0/omakub-devtools_0.1.0+noble_all.deb
+Size: 11396
+MD5sum: a666f6f7e0ae323d0873b3e61694214b
+SHA1: 2e7405d449e462c781301df77ecaaa6822995449
+SHA256: ff54c1053b5347b94103fe82321e94620ca79f909190d238599d3dff7efa8910
 
 Package: omakub-docker
 Version: 0.1.1+noble
@@ -263,23 +269,24 @@ SHA1: a04af8d6a481894ea8d573db2a4744d4d1986243
 SHA256: fd2889aa6aae9c35561120fee75878a6031e144976b003b75b69afdc5b7c4b84
 
 Package: omakub-nvim
-Version: 1:0.0.4
+Version: 1:0.1.0+noble
 Architecture: all
 Source: omakasui-nvim
-Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
-Installed-Size: 12
-Depends: omakasui-nvim (= 1:0.0.4)
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 121943
+Depends: git, gum, nvim, xdg-utils
+Recommends: curl, unzip
 Section: editors
 Priority: optional
-Homepage: https://github.com/omakasui/omakasui-nvim
-Description: Pre-built LazyVim configuration for Omabuntu/Omakub
- Provides the omakub-setup-nvim command, which activates the shared
- omakasui-nvim payload for the current user.
-Filename: pool/omakasui-nvim-0.0.4/omakub-nvim_0.0.4-1+noble_all.deb
-Size: 2858
-MD5sum: ead2a540b1567ab7bd9c4f2f3466bf02
-SHA1: 0d4c784c4a6ddfc5f93354802076f2b210d44605
-SHA256: c534a0f639854b79abc293cdfdab59608a7e2fa274d2ee737c7667410de714b1
+Homepage: https://github.com/omakasui/omakasui-core
+Description: Neovim setup for Omabuntu, with LazyVim and its plugins
+ LazyVim with the Omabuntu config and every plugin already downloaded.
+ omakub-setup-nvim copies it into home; from then on the copy is the user's.
+Filename: pool/nvim/v0.1.0/omakub-nvim_0.1.0+noble_all.deb
+Size: 76185698
+MD5sum: fd3d992156ac156ea45ec8db5410a701
+SHA1: f02bc5488532e42c810806969b35fcaa00da00cb
+SHA256: e1599f8580b1c9517103eca5443e6456e377efae861b4a3b86985a6292cce1c7
 
 Package: omakub-plymouth
 Version: 0.1.0+noble
@@ -328,21 +335,24 @@ SHA1: c8d38ea3ec5b391af43c1f56665b86651de7c044
 SHA256: d47f56944dbc0b5554ae581f6f69b59a01e9c9d330821d26a621f0b164cd5426
 
 Package: omakub-walker
-Version: 20260330.1-1+noble
+Version: 20261224.0.0+noble
 Architecture: all
-Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 4
-Depends: walker, elephant, elephant-desktopapplications, elephant-calc, elephant-clipboard, elephant-files, elephant-menus, elephant-providerlist, elephant-runner, elephant-symbols, elephant-todo, elephant-unicode, elephant-websearch
+Source: omakasui-walker
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Installed-Size: 9
+Depends: elephant, elephant-calc, elephant-clipboard, elephant-desktopapplications, elephant-files, elephant-menus, elephant-providerlist, elephant-runner, elephant-symbols, elephant-todo, elephant-unicode, elephant-websearch, walker
 Section: utils
 Priority: optional
-Homepage: https://github.com/omakasui/omakasui
-Description: Omakasui metapackage for walker and elephant providers.
- Installs walker, elephant, and all elephant provider packages in one shot.
-Filename: pool/omakasui-walker-20260330.1/omakub-walker_20260330.1-1+noble_all.deb
-Size: 1896
-MD5sum: 411b277c7980cfcc96047880c9c5f5e0
-SHA1: ec3ae82380fceccb9443237192c2491965b06a6a
-SHA256: 77c079daa8339786181fde0ec344c8301734ecafa40a6a00e3a45f06c59008f6
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/omakasui-core
+Description: Walker launcher for Omabuntu
+ Installs Walker, Elephant and the Elephant providers Omabuntu uses. It carries
+ only the dependencies.
+Filename: pool/walker/v20261224.0.0/omakub-walker_20261224.0.0+noble_all.deb
+Size: 2050
+MD5sum: 70fe3b88e5b51fcbf1983411236d9235
+SHA1: bd7ddec8f3d4eb40a4818d07353c0dc20fffb0bc
+SHA256: d84c1ba464f4d7af424a9f11ba70f7338534a0d2cec0a82065bd228ee33b5333
 
 Package: omakub-zellij
 Version: 1:0.0.3

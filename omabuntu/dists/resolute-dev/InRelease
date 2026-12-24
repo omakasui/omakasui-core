@@ -5,23 +5,23 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: resolute-dev
 Components: main
-Date: Thu, 24 Dec 2026 08:58:28 +0000
+Date: Thu, 24 Dec 2026 10:18:11 +0000
 Description: Omabuntu packages
 Label: Omabuntu
 Origin: Omakasui
 Suite: resolute-dev
 SHA256:
- 55acf66683d17f7c811e439891bc701137c414a10b7a0c74ddf6a8380c8b4a4f             3327 Release
- cc90a02a76e01188f2de438de03b9490dad5ae4433aecebc228dd12a830201ef            13971 main/binary-amd64/Packages
- e65436ad41430e11ee14e79eea6fdf380f4efc1cc41062774a04799a743b0315             4437 main/binary-amd64/Packages.gz
- 0b674baa37436bdf928818180ff8f72ad9a01fa348d5bab615a7e9ce36fbbb86             4288 main/binary-amd64/Packages.xz
- cc90a02a76e01188f2de438de03b9490dad5ae4433aecebc228dd12a830201ef            13971 main/binary-arm64/Packages
- e65436ad41430e11ee14e79eea6fdf380f4efc1cc41062774a04799a743b0315             4437 main/binary-arm64/Packages.gz
- 0b674baa37436bdf928818180ff8f72ad9a01fa348d5bab615a7e9ce36fbbb86             4288 main/binary-arm64/Packages.xz
+ 805fb4a30ada945a56deb47a62de99b07168b93c42d750420ec63367251c7ab5              981 Release
+ 76268012e813f454b1c377b433e31c56a0be08ca3c912aefbf5e9fed4f243945            14200 main/binary-amd64/Packages
+ 0ac95288852a8c3afc12f7f96edaceebd356c854b17b9ef5fa90597f5a43f9d9             4559 main/binary-amd64/Packages.gz
+ 5921e7928804aa95260e9e5e2314f2d7ab61fa7634ff60fe366a851107f9e627             4396 main/binary-amd64/Packages.xz
+ 76268012e813f454b1c377b433e31c56a0be08ca3c912aefbf5e9fed4f243945            14200 main/binary-arm64/Packages
+ 0ac95288852a8c3afc12f7f96edaceebd356c854b17b9ef5fa90597f5a43f9d9             4559 main/binary-arm64/Packages.gz
+ 5921e7928804aa95260e9e5e2314f2d7ab61fa7634ff60fe366a851107f9e627             4396 main/binary-arm64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQQsMt+s59QvVUAxZknlP1HLTV4G3wUCayzetAAKCRDlP1HLTV4G
-3yuYAP9TG/PmrwlDlSSHiSEUqQUVSP0Gq0ee5mYCpHTP3vA/8gEAjQmo0ofIUNvg
-SilPceYMjaNGNH0VZ8zQDUABbVlfbwk=
-=y1j8
+iHUEARYKAB0WIQQsMt+s59QvVUAxZknlP1HLTV4G3wUCayzxYwAKCRDlP1HLTV4G
+3yx/AP9bnPx0v0kmOE607Q/0gktHjAY8D38Nfy8+MtP0ZTL/eQD/db5HMTgUFEVj
+VMrlHLB29ArTs7RSRWL9q9+Y8xlloAQ=
+=92MV
 -----END PGP SIGNATURE-----
