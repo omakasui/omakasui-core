@@ -1,4 +1,4 @@
-# packages
+# omakasui-core
 
 Omakasui's own packages, designed for the ecosystem.
 

@@ -12,7 +12,7 @@ How Omakasui builds its own packages for Omabuntu (`omakub`) and Omadeb (`omadeb
   - Removing a package never breaks the product or the session.
 - **Thin products.** Anything both products share lives in a package here, so Omabuntu and Omadeb differ only where the distros do.
 - **One user per machine.** System overrides (drop-ins, `XDG_CONFIG_DIRS`, profile.d) are the defaults for every account. A second user works, but has no separate defaults.
-- **Package only what the distro lacks or ships too old.** Third-party software goes to apt-packages under its upstream name.
+- **Package only what the distro lacks or ships too old.** Third-party software goes to omakasui-packages under its upstream name.
 
 ## Rules
 
