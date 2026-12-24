@@ -1,0 +1,80 @@
+#!/bin/bash
+# Builds and checks packages in CI without publishing them, for when
+# something they all depend on changed: a base image, the toolchain, the
+# shared tooling. Runs the CI workflow in batches, since one run holds at most
+# 256 jobs and each package builds once per distro.
+#
+#   tools/rebuild --all [--ref <branch>]
+#   tools/rebuild <pkg>... [--ref <branch>]
+
+set -euo pipefail
+
+repo_dir="$(dirname -- "$(dirname -- "$(readlink -f -- "$0")")")"
+packages_dir="$repo_dir/packages"
+
+# Build jobs per run, under the limit with room for the other jobs.
+max_builds=240
+
+usage() {
+  sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//' >&2
+  exit 1
+}
+
+packages=()
+ref="main"
+
+while (($# > 0)); do
+  case "$1" in
+    --all)
+      mapfile -t packages < <(find "$packages_dir" -mindepth 2 -maxdepth 2 -name package.yml -printf '%h\n' | xargs -n1 basename | sort)
+      shift
+      ;;
+    --ref)
+      ref="${2:?branch}"
+      shift 2
+      ;;
+    -*)
+      usage
+      ;;
+    *)
+      packages+=("$1")
+      shift
+      ;;
+  esac
+done
+
+if ((${#packages[@]} == 0)); then
+  usage
+fi
+
+batch=()
+batch_builds=0
+
+run_batch() {
+  if ((${#batch[@]} == 0)); then
+    return
+  fi
+
+  echo "rebuild: ${batch[*]} ($batch_builds builds)"
+  gh workflow run ci.yml --ref "$ref" -f packages="${batch[*]}"
+  batch=()
+  batch_builds=0
+}
+
+for package in "${packages[@]}"; do
+  if [[ ! -f $packages_dir/$package/package.yml ]]; then
+    echo "unknown package: $package" >&2
+    exit 1
+  fi
+
+  builds="$(yq '.distros | length' "$packages_dir/$package/package.yml")"
+
+  if ((batch_builds + builds > max_builds)); then
+    run_batch
+  fi
+
+  batch+=("$package")
+  batch_builds=$((batch_builds + builds))
+done
+
+run_batch

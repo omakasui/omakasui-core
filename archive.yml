@@ -1,0 +1,24 @@
+# The APT archive this repo publishes: the archive branch, served by GitHub
+# Pages at https://core.omakasui.org. The .deb files are assets of this repo's
+# releases, which worker/ redirects to.
+#
+# Each build distro maps to one target: the path of a suite under the host.
+# omabuntu/noble is served as https://core.omakasui.org/omabuntu with suite
+# noble. Each target also publishes <suite>-dev: the stable packages with the
+# dev ones over them.
+#
+# Origin and Label are what installed systems remember: changing either makes
+# apt refuse to update until the user accepts the change.
+
+origin: Omakasui
+key: 2C32DFACE7D42F5540316649E53F51CB4D5E06DF
+targets:
+  debian13:
+    path: omadeb/trixie
+    label: Omadeb
+  ubuntu2404:
+    path: omabuntu/noble
+    label: Omabuntu
+  ubuntu2604:
+    path: omabuntu/resolute
+    label: Omabuntu

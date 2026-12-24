@@ -1,5 +1,5 @@
 #!/bin/bash
-# Checks the packaging rules of PACKAGING.md (1 to 5).
+# Checks the packaging rules of PACKAGING.md (1 to 5) and each package.yml.
 #
 #   tools/lint                  every package folder
 #   tools/lint configs          one package
@@ -9,6 +9,7 @@ set -euo pipefail
 
 repo_dir="$(dirname -- "$(dirname -- "$(readlink -f -- "$0")")")"
 packages_dir="$repo_dir/packages"
+archive_file="$repo_dir/archive.yml"
 maintainer="Luca Pattocchio <omakasui@lucapattocchio.dev>"
 keyring_package="omakasui-core-archive-keyring"
 # Packages whose epoch is already published; nobody else gets one.
@@ -125,6 +126,24 @@ check_maintainer_scripts() {
   done
 }
 
+# package.yml: a known type, and distros that the archive publishes.
+check_manifest() {
+  local pkg="$1"
+  local manifest="$packages_dir/$pkg/package.yml"
+  local type distro
+
+  type="$(yq '.type' "$manifest")"
+  if [[ $type != native ]]; then
+    error "$pkg" "type '$type' is not built yet: only native"
+  fi
+
+  for distro in $(yq '.distros[]' "$manifest"); do
+    if [[ $(yq ".targets | has(\"$distro\")" "$archive_file") != true ]]; then
+      error "$pkg" "archive.yml has no target for $distro"
+    fi
+  done
+}
+
 check_deb() {
   local deb="$1"
   local name package_maintainer
@@ -168,6 +187,7 @@ else
     check_version "$pkg"
     check_layout "$pkg"
     check_maintainer_scripts "$pkg"
+    check_manifest "$pkg"
   done
 fi
 

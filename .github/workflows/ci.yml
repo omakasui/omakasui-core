@@ -1,12 +1,20 @@
 # Lint, test and build the packages a change touches, for every suite they
 # list in package.yml. On main, packages whose changelog version has no tag
-# yet are built too, released on GitHub and sent to apt-omakasui (dev channel).
+# yet are built too, released on GitHub and published to the archive on the dev
+# channel. tools/rebuild runs it by hand for a list of packages: build and
+# checks only, nothing is published.
 name: CI
 
 on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: Packages to build and check, separated by spaces
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -18,6 +26,7 @@ jobs:
       packages: ${{ steps.detect.outputs.packages }}
       builds: ${{ steps.detect.outputs.builds }}
       pending: ${{ steps.detect.outputs.pending }}
+      archive: ${{ steps.detect.outputs.archive }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -27,17 +36,38 @@ jobs:
         name: Find changed packages
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          REQUESTED: ${{ inputs.packages }}
         run: |
           all_packages="$(for file in packages/*/package.yml; do basename "$(dirname "$file")"; done)"
+          # Built when only the shared tooling changed: a full rebuild is tools/rebuild's job.
+          sample_package=configs
 
-          # A change to the shared tooling rebuilds everything; the product
-          # comparison has its own workflow and builds nothing.
-          if [[ -z $BASE_SHA || $BASE_SHA == 0000000000000000000000000000000000000000 ]] ||
-            git diff --name-only "$BASE_SHA" HEAD | grep -vE '^(tools/product-diff|\.github/workflows/product-diff\.yml)' |
-            grep -qE '^(tools/|\.github/|PACKAGING\.md)'; then
-            packages="$all_packages"
+          if [[ $GITHUB_EVENT_NAME == workflow_dispatch ]]; then
+            changed=""
+            packages="$(tr ' ' '\n' <<<"$REQUESTED" | grep -Fxf <(echo "$all_packages") || true)"
+            builds_for="$packages"
           else
-            packages="$(git diff --name-only "$BASE_SHA" HEAD | grep "^packages/" | cut -d/ -f2 | sort -u | grep -Fxf <(echo "$all_packages") || true)"
+            if [[ -z $BASE_SHA || $BASE_SHA == 0000000000000000000000000000000000000000 ]]; then
+              changed="$(git ls-files)"
+            else
+              changed="$(git diff --name-only "$BASE_SHA" HEAD)"
+            fi
+
+            packages="$(grep '^packages/' <<<"$changed" | cut -d/ -f2 | sort -u | grep -Fxf <(echo "$all_packages") || true)"
+            builds_for="$packages"
+
+            # The product comparison has its own workflow and builds nothing.
+            tooling="$(grep -vE '^(tools/product-diff|\.github/workflows/product-diff\.yml)' <<<"$changed" |
+              grep -E '^(tools/|\.github/|PACKAGING\.md|archive\.yml)' || true)"
+            if [[ -n $tooling ]]; then
+              packages="$all_packages"
+              builds_for="$(printf '%s\n%s\n' "$builds_for" "$sample_package" | sed '/^$/d' | sort -u)"
+            fi
+          fi
+
+          archive=false
+          if grep -qE '^(tools/archive$|tools/test/|worker/|archive\.yml$|\.github/workflows/ci\.yml$)' <<<"$changed"; then
+            archive=true
           fi
 
           # Only main publishes: there an untagged version is built even when unchanged.
@@ -45,12 +75,13 @@ jobs:
           if [[ $GITHUB_EVENT_NAME == push && $GITHUB_REF == refs/heads/main ]]; then
             pending="$(tools/release pending)"
             packages="$(printf '%s\n%s\n' "$packages" "$pending" | sed '/^$/d' | sort -u)"
+            builds_for="$(printf '%s\n%s\n' "$builds_for" "$pending" | sed '/^$/d' | sort -u)"
           fi
 
           declare -A image=([debian13]=debian:trixie [ubuntu2404]=ubuntu:24.04 [ubuntu2604]=ubuntu:26.04)
           declare -A suite=([debian13]=trixie [ubuntu2404]=noble [ubuntu2604]=resolute)
           builds="[]"
-          for package in $packages; do
+          for package in $builds_for; do
             for distro in $(yq '.distros[]' "packages/$package/package.yml"); do
               builds="$(jq -c --arg p "$package" --arg i "${image[$distro]}" --arg s "${suite[$distro]}" \
                 '. + [{package: $p, image: $i, suite: $s}]' <<<"$builds")"
@@ -61,6 +92,7 @@ jobs:
             echo "packages=$(jq -R . <<<"$packages" | jq -cs 'map(select(length > 0))')"
             echo "builds=$builds"
             echo "pending=$(jq -R . <<<"$pending" | jq -cs 'map(select(length > 0))')"
+            echo "archive=$archive"
           } >>"$GITHUB_OUTPUT"
 
   check:
@@ -71,6 +103,8 @@ jobs:
       fail-fast: false
       matrix:
         package: ${{ fromJSON(needs.changes.outputs.packages) }}
+    env:
+      PACKAGE_DIR: packages/${{ matrix.package }}
     steps:
       - uses: actions/checkout@v7
 
@@ -79,11 +113,11 @@ jobs:
 
       - name: Shellcheck
         run: |
-          mapfile -t scripts < <(grep -rlE '^#!/bin/(ba)?sh' tools "packages/${{ matrix.package }}" --include='*' || true)
+          mapfile -t scripts < <(grep -rlE '^#!/bin/(ba)?sh' tools "$PACKAGE_DIR" --include='*' || true)
           shellcheck -x "${scripts[@]}"
           # Shell layers sourced by bash have no shebang; inherited helpers are held to errors only.
-          if [[ -d packages/${{ matrix.package }}/share ]]; then
-            mapfile -t layers < <(find "packages/${{ matrix.package }}/share" -path '*/bash/*' -type f)
+          if [[ -d $PACKAGE_DIR/share ]]; then
+            mapfile -t layers < <(find "$PACKAGE_DIR/share" -path '*/bash/*' -type f)
             if ((${#layers[@]} > 0)); then
               shellcheck -s bash -S error "${layers[@]}"
             fi
@@ -91,9 +125,25 @@ jobs:
 
       - name: Unit tests
         run: |
-          if [[ -x packages/${{ matrix.package }}/test/run.sh ]]; then
-            "packages/${{ matrix.package }}/test/run.sh"
+          if [[ -x $PACKAGE_DIR/test/run.sh ]]; then
+            "$PACKAGE_DIR/test/run.sh"
           fi
+
+  archive:
+    needs: changes
+    if: needs.changes.outputs.archive == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install apt-ftparchive
+        run: sudo apt-get install -y -qq apt-utils
+
+      - name: Worker redirects
+        run: node worker/test.js
+
+      - name: Publish, promote and update in a local copy
+        run: tools/test/archive.sh
 
   build:
     needs: [changes, check]
@@ -104,6 +154,8 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.changes.outputs.builds) }}
     name: build ${{ matrix.package }} (${{ matrix.suite }})
+    env:
+      PACKAGE_DIR: packages/${{ matrix.package }}
     steps:
       - uses: actions/checkout@v7
 
@@ -113,7 +165,7 @@ jobs:
             --build-arg BASE_IMAGE="${{ matrix.image }}" \
             --build-arg SUITE="${{ matrix.suite }}" \
             --output "type=local,dest=out" \
-            "packages/${{ matrix.package }}"
+            "$PACKAGE_DIR"
 
       - name: Lint built packages
         run: tools/lint --deb out/*.deb
@@ -123,8 +175,8 @@ jobs:
 
       - name: Support checks
         run: |
-          if [[ -x packages/${{ matrix.package }}/test/container.sh ]]; then
-            "packages/${{ matrix.package }}/test/container.sh" "${{ matrix.suite }}"
+          if [[ -x $PACKAGE_DIR/test/container.sh ]]; then
+            "$PACKAGE_DIR/test/container.sh" "${{ matrix.suite }}"
           fi
 
       - uses: actions/upload-artifact@v7
@@ -132,48 +184,80 @@ jobs:
           name: ${{ matrix.package }}-${{ matrix.suite }}
           path: out/*.deb
 
-  # A failed run is safe to re-run: existing releases are kept, and the event
-  # is sent again for the same packages.
+  # One publication at a time, shared with the archive workflow. The files are
+  # released before the index that names them is pushed. After a failure re-run
+  # the failed jobs only: a full run would find the tags and publish nothing.
   publish:
-    needs: [changes, build]
-    if: needs.changes.outputs.pending != '[]'
+    needs: [changes, build, archive]
+    if: >-
+      always() && needs.changes.outputs.pending != '[]' &&
+      needs.build.result == 'success' && needs.archive.result != 'failure'
     runs-on: ubuntu-24.04
+    environment: publish
+    concurrency:
+      group: archive-publish
+      cancel-in-progress: false
     permissions:
       contents: write
+    env:
+      PENDING: ${{ needs.changes.outputs.pending }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
+      - uses: actions/checkout@v7
+        with:
+          ref: archive
+          path: archive
+
       - uses: actions/download-artifact@v7
         with:
           path: artifacts
 
-      - name: Create GitHub releases
+      - name: Install apt-ftparchive
+        run: sudo apt-get install -y -qq apt-utils
+
+      - name: Import the signing key
         env:
-          GH_TOKEN: ${{ github.token }}
-          PENDING: ${{ needs.changes.outputs.pending }}
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+        run: gpg --batch --import <<<"$GPG_PRIVATE_KEY"
+
+      - name: Sign the new index, dev channel
         run: |
           for package in $(jq -r '.[]' <<<"$PENDING"); do
             tag="$(tools/release tag "$package")"
+            tools/release assets "$package" artifacts >assets.txt
+
+            while read -r distro deb; do
+              tools/archive add archive "$distro" dev "$tag" "$deb"
+            done <assets.txt
+          done
+
+          tools/archive build archive --sign
+
+      # An existing release is one whose index was never pushed: a version the
+      # archive already has with other files stops the step above.
+      - name: Tag and release on GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for package in $(jq -r '.[]' <<<"$PENDING"); do
+            tag="$(tools/release tag "$package")"
+            tools/release assets "$package" artifacts >assets.txt
+            mapfile -t assets < <(cut -d' ' -f2 assets.txt)
 
             if gh release view "$tag" >/dev/null 2>&1; then
-              echo "$tag already released"
+              gh release upload "$tag" "${assets[@]}" --clobber
               continue
             fi
 
-            mapfile -t assets < <(tools/release assets "$package" artifacts)
             tools/release notes "$package" >notes.md
             gh release create "$tag" "${assets[@]}" \
               --target "$GITHUB_SHA" --title "$tag" --notes-file notes.md --latest=false
           done
 
-      - name: Send packages to apt-omakasui
-        env:
-          GH_TOKEN: ${{ secrets.APT_OMAKASUI_DISPATCH_TOKEN }}
-          PENDING: ${{ needs.changes.outputs.pending }}
+      - name: Publish the index
         run: |
-          mapfile -t packages < <(jq -r '.[]' <<<"$PENDING")
-          tools/release payload dev "${packages[@]}" |
-            gh api --method POST -H "Accept: application/vnd.github+json" \
-              /repos/omakasui/apt-omakasui/dispatches --input -
+          tags="$(for package in $(jq -r '.[]' <<<"$PENDING"); do tools/release tag "$package"; done | xargs)"
+          tools/archive push archive "publish $tags"

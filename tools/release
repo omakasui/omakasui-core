@@ -5,25 +5,24 @@
 #   tools/release pending                  packages whose version is not tagged
 #   tools/release tag <pkg>                the tag of the current version
 #   tools/release notes <pkg>              the changes of the current version
-#   tools/release assets <pkg> <dir>       the .deb files to publish, from <dir>/<pkg>-<suite>/
-#   tools/release payload <channel> <pkg>...
-#                                          the packages-updated event for apt-omakasui
+#   tools/release assets <pkg> <dir>       the .deb files to publish, from <dir>/<pkg>-<suite>/,
+#                                          one "<distro> <deb>" line each
 
 set -euo pipefail
 
 repo_dir="$(dirname -- "$(dirname -- "$(readlink -f -- "$0")")")"
 packages_dir="$repo_dir/packages"
-release_repo="omakasui/omakasui-packages"
 
-# Build distro of package.yml -> "<archive product> <suite> <binary prefix>".
+# Build distro of package.yml -> "<suite> <binary prefix>". A binary with
+# another prefix, such as a keyring, is built for every distro.
 declare -A TARGET=(
-  [debian13]="omadeb trixie omadeb"
-  [ubuntu2404]="omabuntu noble omakub"
-  [ubuntu2604]="omabuntu resolute omakub"
+  [debian13]="trixie omadeb"
+  [ubuntu2404]="noble omakub"
+  [ubuntu2604]="resolute omakub"
 )
 
 usage() {
-  sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//' >&2
+  sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//' >&2
   exit 1
 }
 
@@ -58,13 +57,15 @@ distros_of() {
   yq '.distros[]' "$packages_dir/$1/package.yml"
 }
 
-# Binary packages of one product: the metapackage itself or <prefix>-*.
-binaries_of() {
-  local package="$1" prefix="$2"
+# The binaries a distro gets: its product's, and those of no product.
+binaries_for() {
+  local package="$1" prefix="$2" binary
 
-  awk -v prefix="$prefix" '
-    $1 == "Package:" && ($2 == prefix || index($2, prefix "-") == 1) { print $2 }
-  ' "$packages_dir/$package/debian/control"
+  while read -r binary; do
+    if [[ $binary == "$prefix" || $binary == "$prefix"-* || ! $binary =~ ^(omakub|omadeb)(-|$) ]]; then
+      echo "$binary"
+    fi
+  done < <(awk '$1 == "Package:" { print $2 }' "$packages_dir/$package/debian/control")
 }
 
 cmd_pending() {
@@ -84,20 +85,20 @@ cmd_notes() {
 }
 
 cmd_assets() {
-  local package="$1" artifacts="$2" distro product suite prefix binary deb found=0
+  local package="$1" artifacts="$2" distro suite prefix binary deb found=0
 
   for distro in $(distros_of "$package"); do
-    read -r product suite prefix <<<"${TARGET[$distro]}"
+    read -r suite prefix <<<"${TARGET[$distro]}"
 
-    for binary in $(binaries_of "$package" "$prefix"); do
-      deb="$(compgen -G "$artifacts/$package-$suite/${binary}_*+${suite}_*.deb" || true)"
+    for binary in $(binaries_for "$package" "$prefix"); do
+      deb="$(compgen -G "$artifacts/$package-$suite/${binary}_*.deb" || true)"
 
       if [[ -z $deb ]]; then
         echo "missing build of $binary for $suite in $artifacts/$package-$suite" >&2
         exit 1
       fi
 
-      echo "$deb"
+      echo "$distro $deb"
       found=$((found + 1))
     done
   done
@@ -106,45 +107,6 @@ cmd_assets() {
     echo "no assets for $package" >&2
     exit 1
   fi
-}
-
-package_entry() {
-  local package="$1" channel="$2" targets="[]" distro product suite prefix produces
-
-  for distro in $(distros_of "$package"); do
-    read -r product suite prefix <<<"${TARGET[$distro]}"
-    produces="$(binaries_of "$package" "$prefix" | jq -R . | jq -cs .)"
-    targets="$(jq -c --arg product "$product" --arg suite "$suite" --argjson produces "$produces" \
-      '. + [{product: $product, suite: $suite, produces: $produces}]' <<<"$targets")"
-  done
-
-  jq -cn \
-    --arg package "$(changelog_field "$package" Source)" \
-    --arg version "$(upstream_version "$package")" \
-    --arg channel "$channel" \
-    --arg repo "$release_repo" \
-    --arg tag "$(tag_of "$package")" \
-    --argjson targets "$targets" \
-    '{package: $package, version: $version, schema_version: 2, channel: $channel,
-      repo: $repo, tag: $tag, targets: $targets}'
-}
-
-cmd_payload() {
-  local channel="$1" package entries="[]"
-  shift
-
-  if [[ $channel != stable && $channel != dev ]]; then
-    echo "invalid channel: $channel" >&2
-    exit 1
-  fi
-
-  for package in "$@"; do
-    require_package "$package"
-    entries="$(jq -c --argjson entry "$(package_entry "$package" "$channel")" '. + [$entry]' <<<"$entries")"
-  done
-
-  jq -n --argjson packages "$entries" \
-    '{event_type: "packages-updated", client_payload: {schema_version: 2, packages: $packages}}'
 }
 
 command="${1:-}"
@@ -165,10 +127,6 @@ case "$command" in
   assets)
     require_package "${1:?package}"
     cmd_assets "$1" "${2:?artifacts directory}"
-    ;;
-  payload)
-    (($# >= 2)) || usage
-    cmd_payload "$@"
     ;;
   *)
     usage

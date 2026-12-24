@@ -25,6 +25,8 @@ shellcheck -x <changed scripts>
 packages/<pkg>/test/run.sh
 packages/<pkg>/test/container.sh <suite>   # when the package has it
 tools/check-deps <suite> <debs>            # after building, when Depends or Recommends change
+node worker/test.js                        # when worker/ changes
+tools/test/archive.sh                      # when tools/archive, archive.yml or worker/ change
 ```
 
 ## Commits

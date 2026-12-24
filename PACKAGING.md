@@ -35,7 +35,7 @@ Commands live in `/usr/lib/<product>/bin/<product>-X`, the plugin folder that th
 - `debian/changelog` is the only source. On main, CI releases every package whose version has no `<pkg>/vX.Y.Z` tag yet:
   - it builds the package for its suites, even when nothing else changed;
   - it creates the tag and a GitHub release with the `.deb` files of each suite's product;
-  - it sends the package to apt-omakasui on the dev channel (`tools/release payload`), where it waits for promotion to stable.
+  - it publishes them to the archive on the dev channel, where they wait for promotion to stable (the Archive workflow).
 - To ship a change, add a changelog entry: changes under an already released version are built and tested, never published.
 - The built `Version` is `X.Y.Z+<suite>`, with no revision, because format 3.0 (native) rejects one. The suite suffix is added at build time and never committed.
 - An epoch stays only where one is already published (nvim, zellij).
@@ -46,10 +46,12 @@ Commands live in `/usr/lib/<product>/bin/<product>-X`, the plugin folder that th
 packages/<pkg>/
   bin/ lib/ share/ test/      sources
   debian/                     control, changelog, rules, copyright, source/format
-  package.yml                 suites to build for
+  package.yml                 type, suites to build for
   Dockerfile                  build for one suite: BASE_IMAGE and SUITE arguments
   README.md
 ```
+
+The distros of `package.yml` are those of [`archive.yml`](archive.yml), which maps each one to a suite of the archive.
 
 - Format 3.0 (native), `debhelper-compat (= 13)`, `dh $@`.
 - Maintainer: `Luca Pattocchio <omakasui@lucapattocchio.dev>`.
@@ -104,4 +106,4 @@ Patterns, not files. A pattern is rewritten natively for apt and systemd, with a
 
 1. Import the old repo's history into the package folder; nothing outside it changes.
 2. Once the monorepo publishes the package, the old repo is **moving**: a last commit replaces its README with a notice (where it lives now, what stays valid there, such as packages already published), its GitHub description becomes "Moved to omakasui/omakasui-packages/<dir>", and open issues and pull requests are closed or moved.
-3. Once no build, workflow or installer uses it (grep omabuntu, omadeb, apt-omakasui and the workflows), the repo is **archived**.
+3. Once no build, workflow or installer uses it (grep omabuntu, omadeb and the workflows), the repo is **archived**.

@@ -24,7 +24,29 @@ docker build --build-arg BASE_IMAGE=ubuntu:24.04 --build-arg SUITE=noble \
 tools/check-deps noble out/*.deb                 # every Depends and Recommends resolves on the suite
 ```
 
-CI runs the same steps for every changed package, on noble, resolute and trixie.
+CI runs the same steps for every changed package, on noble, resolute and trixie. A change to the shared tooling checks every package and builds one; `tools/rebuild --all` builds them all in CI, without publishing.
+
+## Archive
+
+The packages reach users through the APT archive of [`archive.yml`](archive.yml), `core.omakasui.org`, with a folder per product (`/omabuntu`, `/omadeb`). Every suite also has a `-dev` twin, which holds the stable packages with the dev ones over them. All of it lives in this repo:
+
+- **The `.deb` files** are assets of the releases, one release per package version.
+- **The index and the signed metadata** are the `archive` branch, which GitHub Pages serves. Only CI writes it.
+- **[`worker/`](worker/)**, a Cloudflare Worker in front of Pages, redirects the pool paths to the release assets, and `/omakasui-core-archive-keyring/<suite>.deb`, the address installers download first, to the suite's stable keyring. The Worker workflow deploys it, by hand.
+
+How it changes:
+
+- **Publish:** on main, CI releases every new version and puts it on the dev channel.
+- **Promote, remove:** the Archive workflow, by hand. A product release promotes its packages from dev to stable.
+- **Safe updates:** files are released before the index that lists them. Indexes are also kept by hash (`Acquire-By-Hash`) for two days after they are replaced, so a client that updates during a publication still finds what it read. A version, once published, cannot change content.
+
+`tools/archive` does it on a checkout of the branch, and `tools/test/archive.sh` runs a whole cycle in a local copy, behind the real Worker, with apt in noble, resolute and trixie containers:
+
+```bash
+git worktree add ../archive archive
+tools/archive add ../archive ubuntu2404 dev configs/v0.4.0 out/*.deb   # assets of that release
+tools/archive build ../archive                                         # Packages, by-hash, Release; --sign in CI
+```
 
 ## Product drift
 
