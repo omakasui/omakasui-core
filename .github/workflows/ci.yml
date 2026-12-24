@@ -184,9 +184,10 @@ jobs:
           name: ${{ matrix.package }}-${{ matrix.suite }}
           path: out/*.deb
 
-  # One publication at a time, shared with the archive workflow. The files are
-  # released before the index that names them is pushed. After a failure re-run
-  # the failed jobs only: a full run would find the tags and publish nothing.
+  # One publication at a time, in a queue shared with the archive workflow. The
+  # files are released before the index that names them is pushed. After a
+  # failure re-run the failed jobs only: a full run would find the tags and
+  # publish nothing.
   publish:
     needs: [changes, build, archive]
     if: >-
@@ -196,7 +197,7 @@ jobs:
     environment: publish
     concurrency:
       group: archive-publish
-      cancel-in-progress: false
+      queue: max
     permissions:
       contents: write
     env:
