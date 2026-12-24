@@ -1,0 +1,128 @@
+#!/bin/bash
+
+# omakub:summary=Set up Neovim for the current user, with LazyVim and its plugins ready to use.
+# omakub:args=[-y|--yes] [--no-backup]
+# omakub:examples=omakub-setup-nvim | omakub-setup-nvim --yes
+
+# Copies the config and the plugins of the package into home. An existing
+# config is backed up; plugin data, state and cache are replaced.
+
+set -euo pipefail
+
+package_dir=/usr/share/omakub-nvim
+config_dir="$HOME/.config/nvim"
+data_dir="$HOME/.local/share/nvim"
+state_dir="$HOME/.local/state/nvim"
+cache_dir="$HOME/.cache/nvim"
+theme_dir="$HOME/.config/omakub/current/theme"
+
+assume_yes=false
+do_backup=true
+
+usage() {
+  cat <<USAGE
+Usage: omakub-setup-nvim [-y|--yes] [--no-backup]
+
+  -y, --yes        Skip the confirmation prompt
+      --no-backup  Delete the existing config instead of backing it up
+  -h, --help       Show this help
+USAGE
+}
+
+confirm_replacing_config() {
+  local fate="The config will be backed up, but plugin data, state and cache in these folders
+will be deleted without a backup:"
+
+  if [[ $do_backup == false ]]; then
+    fate="It will be deleted without a backup, along with plugin data, state and cache in:"
+  fi
+
+  gum confirm "Neovim configuration already exists at $config_dir.
+$fate
+$data_dir
+$state_dir
+$cache_dir
+Continue?"
+}
+
+remove_config() {
+  local backup
+
+  if [[ $do_backup == false ]]; then
+    echo "Removing existing config at $config_dir (no backup)"
+    rm -rf "$config_dir"
+    return
+  fi
+
+  backup="$config_dir.backup.$(date +%Y%m%d-%H%M%S)"
+  echo "Backing up existing config to $backup"
+  mv "$config_dir" "$backup"
+}
+
+# The package ships the plugins without the modes and links git tracks.
+restore_plugins() {
+  local plugin
+
+  for plugin in "$data_dir"/lazy/*/; do
+    if [[ -d $plugin/.git ]]; then
+      git --git-dir="$plugin/.git" --work-tree="$plugin" restore .
+    fi
+  done
+}
+
+while (($# > 0)); do
+  case "$1" in
+    -y | --yes)
+      assume_yes=true
+      ;;
+    --no-backup)
+      do_backup=false
+      ;;
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    *)
+      echo "Unknown option: $1" >&2
+      usage >&2
+      exit 2
+      ;;
+  esac
+  shift
+done
+
+if [[ ! -d $package_dir ]]; then
+  echo "Error: omakub-nvim package not installed" >&2
+  exit 1
+fi
+
+if [[ -d $config_dir ]]; then
+  if [[ $assume_yes == false ]] && ! confirm_replacing_config; then
+    echo "Setup cancelled."
+    exit 0
+  fi
+
+  remove_config
+fi
+
+echo "Setting up Neovim configuration for omakub..."
+
+rm -rf "$data_dir" "$cache_dir" "$state_dir"
+mkdir -p "$(dirname "$config_dir")" "$(dirname "$data_dir")"
+cp -r "$package_dir/config" "$config_dir"
+cp -r "$package_dir/data" "$data_dir"
+
+if [[ -d $theme_dir ]]; then
+  ln -snf "$theme_dir/neovim.lua" "$config_dir/lua/plugins/theme.lua"
+fi
+
+restore_plugins
+
+xdg-mime default nvim.desktop \
+  text/plain text/english text/x-makefile \
+  text/x-c++hdr text/x-c++src text/x-chdr text/x-csrc \
+  text/x-java text/x-moc text/x-pascal text/x-tcl text/x-tex \
+  application/x-shellscript text/x-c text/x-c++ \
+  application/xml text/xml
+
+echo "omakub-nvim setup complete!"

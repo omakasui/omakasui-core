@@ -1,0 +1,218 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: omakasui-nvim
+Upstream-Contact: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Source: https://github.com/omakasui/omakasui-core
+
+Files: *
+Copyright: 2025-2026 Luca Pattocchio
+License: MIT
+
+Files: config/lua/plugins/all-themes.lua
+       config/lua/plugins/disable-news-alert.lua
+       config/lua/plugins/lualine-transparent.lua
+       config/lua/plugins/snacks-animated-scrolling-off.lua
+       config/lua/plugins/theme-hotreload.lua
+       config/plugin/after/transparency.lua
+       config/lua/config/options.lua
+       config/lazyvim.json
+       bin/setup-nvim
+Copyright: David Heinemeier Hansson
+           2025-2026 Luca Pattocchio
+License: MIT
+Comment: Adapted from pkgbuilds/omarchy-nvim of
+ https://github.com/omacom-io/omarchy-pkgs
+
+Files: config/init.lua
+       config/lua/config/*
+       config/lua/plugins/example.lua
+Copyright: Folke Lemaitre
+License: Apache-2.0
+Comment: The LazyVim starter, https://github.com/LazyVim/starter
+
+Files: data/lazy/LazyVim/*
+       data/lazy/flash.nvim/*
+       data/lazy/lazy.nvim/*
+       data/lazy/lazydev.nvim/*
+       data/lazy/noice.nvim/*
+       data/lazy/persistence.nvim/*
+       data/lazy/snacks.nvim/*
+       data/lazy/todo-comments.nvim/*
+       data/lazy/tokyonight.nvim/*
+       data/lazy/trouble.nvim/*
+       data/lazy/ts-comments.nvim/*
+       data/lazy/which-key.nvim/*
+Copyright: Folke Lemaitre
+License: Apache-2.0
+
+Files: data/lazy/mason.nvim/*
+       data/lazy/mason-lspconfig.nvim/*
+Copyright: William Boman
+License: Apache-2.0
+
+Files: data/lazy/nvim-lspconfig/*
+Copyright: Neovim contributors
+License: Apache-2.0
+
+Files: data/lazy/nvim-treesitter/*
+       data/lazy/nvim-treesitter-textobjects/*
+Copyright: nvim-treesitter contributors
+License: Apache-2.0
+
+Files: data/lazy/aether.nvim/*
+Copyright: 2025 Bjarne Øverli
+License: MIT
+
+Files: data/lazy/bamboo.nvim/*
+Copyright: 2023 Riley Bruins
+License: MIT
+
+Files: data/lazy/blink.cmp/*
+Copyright: 2024 Liam Dyer
+License: MIT
+
+Files: data/lazy/catppuccin/*
+Copyright: 2021 Catppuccin
+License: MIT
+
+Files: data/lazy/conform.nvim/*
+Copyright: 2023 Steven Arcangeli
+License: MIT
+
+Files: data/lazy/everforest/*
+Copyright: 2019 sainnhe
+License: MIT
+
+Files: data/lazy/flexoki-neovim/*
+Copyright: 2023 Steph Ango
+License: MIT
+
+Files: data/lazy/friendly-snippets/*
+Copyright: 2021 Rafael Madriz
+License: MIT
+
+Files: data/lazy/gitsigns.nvim/*
+Copyright: 2020 Lewis Russell
+License: MIT
+
+Files: data/lazy/grug-far.nvim/*
+Copyright: 2024 Stephan Badragan
+License: MIT
+
+Files: data/lazy/gruvbox.nvim/*
+Copyright: 2021 NpX
+License: MIT
+
+Files: data/lazy/kanagawa.nvim/*
+Copyright: 2021 Tommaso Laurenzi
+License: MIT
+
+Files: data/lazy/lualine.nvim/*
+Copyright: 2020 hoob3rt
+License: MIT
+
+Files: data/lazy/matteblack.nvim/*
+Copyright: 2025 Taha Nejad
+License: MIT
+
+Files: data/lazy/mini.ai/*
+       data/lazy/mini.icons/*
+       data/lazy/mini.pairs/*
+Copyright: 2021 Evgeni Chasnovski
+License: MIT
+
+Files: data/lazy/monokai-pro.nvim/*
+Copyright: 2023 Loc
+License: MIT
+
+Files: data/lazy/neo-tree.nvim/*
+Copyright: 2021 cseickel and nvim-neo-tree
+License: MIT
+
+Files: data/lazy/nui.nvim/*
+Copyright: 2021 Munif Tanjim
+License: MIT
+
+Files: data/lazy/nvim-ts-autotag/*
+Copyright: 2021 windwp
+License: MIT
+
+Files: data/lazy/plenary.nvim/*
+Copyright: 2020 TJ DeVries
+License: MIT
+
+Files: data/lazy/rose-pine/*
+Copyright: 2023 Rosé Pine
+License: MIT
+
+Files: data/lazy/bufferline.nvim/*
+Copyright: Akin Sowemimo
+License: GPL-3
+
+Files: data/lazy/nvim-lint/*
+Copyright: Mathias Fussenegger
+License: GPL-3
+
+Files: data/lazy/nord.nvim/*
+Copyright: Shaun Singh
+License: GPL-2
+
+Files: data/lazy/miasma.nvim/*
+       data/lazy/retro-82.nvim/*
+Copyright: OldJobobo
+License: CC0-1.0
+
+Files: data/lazy/vantablack.nvim/*
+       data/lazy/white.nvim/*
+Copyright: Bjarne Øverli
+License: MIT
+Comment: The Omarchy themes of the same names,
+ https://github.com/basecamp/omarchy. No licence file: their README declares
+ MIT.
+
+Files: data/lazy/ethereal.nvim/*
+       data/lazy/hackerman.nvim/*
+Copyright: Bjarne Øverli
+License: none-declared
+Comment: The Omarchy themes of the same names,
+ https://github.com/basecamp/omarchy
+
+Files: data/lazy/lumon.nvim/*
+Copyright: omacom-io
+License: none-declared
+Comment: The Omarchy theme of the same name,
+ https://github.com/basecamp/omarchy
+
+License: MIT
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of this software and associated documentation files (the "Software"),
+ to deal in the Software without restriction, including without limitation
+ the rights to use, copy, modify, merge, publish, distribute, sublicense,
+ and/or sell copies of the Software, and to permit persons to whom the
+ Software is furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included
+ in all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+ THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+ DEALINGS IN THE SOFTWARE.
+
+License: Apache-2.0
+ On Debian systems the full text is in /usr/share/common-licenses/Apache-2.0.
+
+License: GPL-2
+ On Debian systems the full text is in /usr/share/common-licenses/GPL-2.
+
+License: GPL-3
+ On Debian systems the full text is in /usr/share/common-licenses/GPL-3.
+
+License: CC0-1.0
+ On Debian systems the full text is in /usr/share/common-licenses/CC0-1.0.
+
+License: none-declared
+ The repos of these plugins have no licence file. Omarchy, whose themes they
+ are, is under the MIT licence.

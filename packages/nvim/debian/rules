@@ -1,0 +1,23 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	./build-payload debian/payload
+
+override_dh_auto_install:
+	./stage omakub debian/omakub-nvim debian/payload
+	./stage omadeb debian/omadeb-nvim debian/payload
+
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	test/run.sh
+endif
+
+# The plugins ship as git has them: nothing to normalise, in thousands of files.
+override_dh_strip_nondeterminism:
+
+override_dh_clean:
+	dh_clean
+	rm -rf debian/payload

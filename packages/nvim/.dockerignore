@@ -1,0 +1,7 @@
+debian/omakub-nvim
+debian/omadeb-nvim
+debian/payload
+debian/.debhelper
+debian/files
+debian/*.substvars
+debian/*debhelper*

@@ -1,0 +1,37 @@
+Source: omakasui-nvim
+Section: editors
+Priority: optional
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Build-Depends: debhelper-compat (= 13),
+               ca-certificates,
+               curl,
+               git,
+               jq,
+               nvim
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/omakasui/omakasui-core
+
+Package: omakub-nvim
+Architecture: all
+Depends: git,
+         gum,
+         nvim,
+         xdg-utils,
+         ${misc:Depends}
+Recommends: curl, unzip
+Description: Neovim setup for Omabuntu, with LazyVim and its plugins
+ LazyVim with the Omabuntu config and every plugin already downloaded.
+ omakub-setup-nvim copies it into home; from then on the copy is the user's.
+
+Package: omadeb-nvim
+Architecture: all
+Depends: git,
+         gum,
+         nvim,
+         xdg-utils,
+         ${misc:Depends}
+Recommends: curl, unzip
+Description: Neovim setup for Omadeb, with LazyVim and its plugins
+ LazyVim with the Omadeb config and every plugin already downloaded.
+ omadeb-setup-nvim copies it into home; from then on the copy is the user's.

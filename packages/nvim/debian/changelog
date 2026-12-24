@@ -1,0 +1,9 @@
+omakasui-nvim (1:0.1.0) unstable; urgency=medium
+
+  * One package per product: omakub-nvim and omadeb-nvim carry the config and
+    the plugins themselves, and no longer need omakasui-nvim.
+  * lazy-lock.json lists the commits 1:0.0.4 shipped, and the build installs
+    exactly those: before, it took 17 plugins at their latest commit.
+  * debian/copyright credits every plugin, and Omarchy for the config.
+
+ -- Luca Pattocchio <omakasui@lucapattocchio.dev>  Thu, 24 Dec 2026 12:00:00 +0100

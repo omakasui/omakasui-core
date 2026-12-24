@@ -1,0 +1,76 @@
+#!/bin/bash
+# Lays the config over the LazyVim starter and downloads the plugins locked in
+# lazy-lock.json. Needs the network, and nvim on PATH.
+#
+#   ./build-payload <dir>     writes <dir>/config and <dir>/data
+
+set -euo pipefail
+
+starter_commit=803bc181d7c0d6d5eeba9274d9be49b287294d99
+starter_sha256=b580d0bdb1654342dcf9f24fa1d4584bb91046a06dc1b6c866cbd06719b9dc7a
+
+source_dir="$(dirname -- "$(readlink -f -- "$0")")"
+payload_dir="$(readlink -m -- "${1:?usage: build-payload <dir>}")"
+
+rm -rf "$payload_dir"
+mkdir -p "$payload_dir"
+build_dir="$(mktemp -d)"
+trap 'rm -rf "$build_dir"' EXIT
+
+export HOME="$build_dir/home"
+export XDG_CONFIG_HOME="$HOME/.config"
+export XDG_DATA_HOME="$HOME/.local/share"
+export XDG_STATE_HOME="$HOME/.local/state"
+export XDG_CACHE_HOME="$HOME/.cache"
+mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME" "$XDG_CACHE_HOME"
+
+curl -fsSL --retry 3 -o "$build_dir/starter.tar.gz" \
+  "https://github.com/LazyVim/starter/archive/$starter_commit.tar.gz"
+sha256sum --check --quiet <<<"$starter_sha256  $build_dir/starter.tar.gz"
+tar -xzf "$build_dir/starter.tar.gz" -C "$build_dir"
+
+mv "$build_dir/starter-$starter_commit" "$XDG_CONFIG_HOME/nvim"
+cp -r "$source_dir/config/." "$XDG_CONFIG_HOME/nvim/"
+
+# Prints the locked plugins that are missing or at another commit.
+wrong_plugins() {
+  local plugin commit installed
+
+  while read -r plugin commit; do
+    installed="$(git -C "$XDG_DATA_HOME/nvim/lazy/$plugin" rev-parse HEAD 2>/dev/null || true)"
+
+    if [[ $installed != "$commit" ]]; then
+      echo "$plugin: locked at $commit, found ${installed:-nothing}"
+    fi
+  done < <(jq -r 'to_entries[] | "\(.key) \(.value.commit)"' "$source_dir/config/lazy-lock.json")
+}
+
+# The first pass is never enough: lazy.nvim installs LazyVim, writes a lock file
+# with only the plugins it knows so far, and takes the others at their latest
+# commit. The third is for a download that failed. nvim's exit code says
+# nothing useful, because it also counts plugins that finish their setup later.
+for _ in 1 2 3; do
+  cp "$source_dir/config/lazy-lock.json" "$XDG_CONFIG_HOME/nvim/lazy-lock.json"
+  nvim --headless "+Lazy! restore" "+qa!" || true
+
+  wrong="$(wrong_plugins)"
+  if [[ -z $wrong ]]; then
+    break
+  fi
+done
+
+if [[ -n $wrong ]]; then
+  echo "$wrong" >&2
+  exit 1
+fi
+
+# lazy.nvim may have reordered it.
+cp "$source_dir/config/lazy-lock.json" "$XDG_CONFIG_HOME/nvim/lazy-lock.json"
+
+# Parsers and Mason's tools are made for one architecture: Neovim gets its own
+# on the user's machine.
+rm -rf "$XDG_DATA_HOME/nvim/site" "$XDG_DATA_HOME/nvim/mason"
+mkdir "$XDG_DATA_HOME/nvim/site"
+
+mv "$XDG_CONFIG_HOME/nvim" "$payload_dir/config"
+mv "$XDG_DATA_HOME/nvim" "$payload_dir/data"

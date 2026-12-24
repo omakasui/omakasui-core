@@ -7,6 +7,7 @@ Omakasui's own packages, designed for the ecosystem.
 | [`configs/`](packages/configs/) | `omakub-configs`, `omadeb-configs` | Default configuration copied into home once, the shell defaults and the XDG layer |
 | [`settings/`](packages/settings/) | `omakub`, `omadeb`, `omakub-settings`, `omadeb-settings`, transitional `-base` | Metapackages and the system settings as drop-ins |
 | [`docker/`](packages/docker/) | `omakub-docker`, `omadeb-docker` | Docker daemon settings |
+| [`nvim/`](packages/nvim/) | `omakub-nvim`, `omadeb-nvim` | LazyVim with the products' config and the plugins already downloaded |
 | [`gnome/`](packages/gnome/) | `omakub-gnome`, `omadeb-gnome` | Desktop module (provisional: dependencies only) |
 | [`gdm/`](packages/gdm/) | `omakub-gdm`, `omadeb-gdm` | Login module (provisional: dependencies only) |
 | [`plymouth/`](packages/plymouth/) | `omakub-plymouth`, `omadeb-plymouth` | Boot module (provisional: dependencies only) |
