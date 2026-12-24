@@ -1,0 +1,7 @@
+omakasui-devtools (0.1.0) unstable; urgency=medium
+
+  * One package per product: omakub-devtools and omadeb-devtools carry the
+    commands themselves, and no longer need omakasui-devtools.
+  * debian/copyright credits Omarchy for the command dispatcher.
+
+ -- Luca Pattocchio <omakasui@lucapattocchio.dev>  Thu, 24 Dec 2026 12:00:00 +0100

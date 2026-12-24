@@ -1,0 +1,30 @@
+#!/bin/bash
+# Lays out one product's package under a root directory: the single map from
+# this tree to installed paths, used by debian/rules and the tests.
+#
+#   ./stage omakub debian/omakub-devtools
+
+set -euo pipefail
+
+if (($# != 2)) || [[ $1 != omakub && $1 != omadeb ]]; then
+  echo "Usage: stage <omakub|omadeb> <root>" >&2
+  exit 2
+fi
+
+product="$1"
+root="$2"
+source_dir="$(dirname -- "$(readlink -f -- "$0")")"
+command_dir="usr/lib/$product-devtools"
+
+mkdir -p "$root/$command_dir" "$root/usr/bin"
+cp -a "$source_dir/commands/." "$root/$command_dir/"
+install -D -m 0644 "$source_dir/completions/bash" \
+  "$root/usr/share/bash-completion/completions/$product-devtools"
+install -D -m 0644 "$source_dir/completions/zsh" \
+  "$root/usr/share/zsh/vendor-completions/_$product-devtools"
+
+if [[ $product == omadeb ]]; then
+  find "$root" -type f -exec sed -i -e 's/omakub/omadeb/g' -e 's/Omabuntu/Omadeb/g' {} +
+fi
+
+ln -s "/$command_dir/devtools" "$root/usr/bin/$product-devtools"

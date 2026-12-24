@@ -1,0 +1,36 @@
+Source: omakasui-devtools
+Section: devel
+Priority: optional
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Build-Depends: debhelper-compat (= 13), jq <!nocheck>
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/omakasui/omakasui-core
+
+Package: omakub-devtools
+Architecture: all
+Multi-Arch: foreign
+Depends: imagemagick,
+         jq,
+         python3-pil,
+         ${misc:Depends}
+Recommends: bash-completion
+Replaces: omakasui-devtools
+Description: Development tools for Omabuntu
+ omakub-devtools generates and formats the images of the themes: backgrounds,
+ logos, boot screens and previews. For who works on Omabuntu, not for who uses
+ it.
+
+Package: omadeb-devtools
+Architecture: all
+Multi-Arch: foreign
+Depends: imagemagick,
+         jq,
+         python3-pil,
+         ${misc:Depends}
+Recommends: bash-completion
+Replaces: omakasui-devtools
+Description: Development tools for Omadeb
+ omadeb-devtools generates and formats the images of the themes: backgrounds,
+ logos, boot screens and previews. For who works on Omadeb, not for who uses
+ it.

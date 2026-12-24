@@ -1,0 +1,6 @@
+debian/omakub-devtools
+debian/omadeb-devtools
+debian/.debhelper
+debian/files
+debian/*.substvars
+debian/*debhelper*

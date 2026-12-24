@@ -11,6 +11,7 @@ Omakasui's own packages, designed for the ecosystem.
 | [`gnome/`](packages/gnome/) | `omakub-gnome`, `omadeb-gnome` | Desktop module (provisional: dependencies only) |
 | [`gdm/`](packages/gdm/) | `omakub-gdm`, `omadeb-gdm` | Login module (provisional: dependencies only) |
 | [`plymouth/`](packages/plymouth/) | `omakub-plymouth`, `omadeb-plymouth` | Boot module (provisional: dependencies only) |
+| [`devtools/`](packages/devtools/) | `omakub-devtools`, `omadeb-devtools` | Tools for who works on the products |
 
 What belongs here: [PRINCIPLES.md](PRINCIPLES.md). Rules every package follows: [PACKAGING.md](PACKAGING.md).
 
