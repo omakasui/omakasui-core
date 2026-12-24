@@ -84,7 +84,7 @@ make_key() {
   mkdir -m 700 "$GNUPGHOME"
   gpg --batch --quiet --pinentry-mode loopback --passphrase '' \
     --quick-gen-key 'Omakasui archive test <test@invalid>' ed25519 sign never 2>/dev/null
-  ARCHIVE_KEY="$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr:/ { print $10; exit }')"
+  ARCHIVE_KEY="$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr:/ { print $10 }')"
   export ARCHIVE_KEY
   gpg --export "$ARCHIVE_KEY" >"$test_dir/key.gpg"
 }
@@ -325,7 +325,7 @@ check "a name that GitHub would change is refused" \
 
 # --- retention ---------------------------------------------------------------
 
-old_index="$(cut -d' ' -f2 "$work/index/superseded.tsv" | head -n 1)"
+read -r _ old_index <"$work/index/superseded.tsv"
 
 archive build "$work" --sign
 check "a superseded index is kept" test -e "$work/$old_index"
