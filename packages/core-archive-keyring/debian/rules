@@ -1,0 +1,23 @@
+#!/usr/bin/make -f
+
+# The build fails if the key in the tree is not this one.
+FINGERPRINT := 2C32DFACE7D42F5540316649E53F51CB4D5E06DF
+
+# The source points to the suite the package is built on, in its product's folder.
+DISTRO  := $(shell . /etc/os-release && echo $$ID)
+SUITE   := $(shell . /etc/os-release && echo $$VERSION_CODENAME)
+PRODUCT := $(if $(filter debian,$(DISTRO)),omadeb,$(if $(filter ubuntu,$(DISTRO)),omabuntu))
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	test -n "$(SUITE)" && test -n "$(PRODUCT)"
+	gpg --show-keys --with-colons omakasui-core.gpg.key | grep -q '^fpr:.*:$(FINGERPRINT):$$'
+	mkdir -p build
+	gpg --dearmor <omakasui-core.gpg.key >build/omakasui-core.gpg
+	sed -e 's/@SUITE@/$(SUITE)/' -e 's/@PRODUCT@/$(PRODUCT)/' \
+	  debian/omakasui-core.sources.in >build/omakasui-core.sources
+
+override_dh_auto_clean:
+	rm -rf build

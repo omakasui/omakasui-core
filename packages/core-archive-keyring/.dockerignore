@@ -1,0 +1,6 @@
+debian/omakasui-core-archive-keyring
+build
+debian/.debhelper
+debian/files
+debian/*.substvars
+debian/*debhelper*

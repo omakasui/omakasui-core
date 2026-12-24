@@ -13,6 +13,7 @@ Omakasui's own packages, designed for the ecosystem.
 | [`plymouth/`](packages/plymouth/) | `omakub-plymouth`, `omadeb-plymouth` | Boot module (provisional: dependencies only) |
 | [`walker/`](packages/walker/) | `omakub-walker`, `omadeb-walker` | Launcher module: Walker and its Elephant providers |
 | [`devtools/`](packages/devtools/) | `omakub-devtools`, `omadeb-devtools` | Tools for who works on the products |
+| [`core-archive-keyring/`](packages/core-archive-keyring/) | `omakasui-core-archive-keyring` | Key and APT source of `core.omakasui.org` |
 
 What belongs here: [PRINCIPLES.md](PRINCIPLES.md). Rules every package follows: [PACKAGING.md](PACKAGING.md).
 

@@ -1,0 +1,6 @@
+omakasui-core-archive-keyring (1.3.0) unstable; urgency=medium
+
+  * Built in omakasui-core, with the key of core.omakasui.org only.
+  * omakasui-archive-keyring is recommended, no longer required.
+
+ -- Luca Pattocchio <omakasui@lucapattocchio.dev>  Thu, 24 Dec 2026 12:00:00 +0100
