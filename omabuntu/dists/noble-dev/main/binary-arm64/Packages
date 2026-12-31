@@ -269,12 +269,12 @@ SHA1: a04af8d6a481894ea8d573db2a4744d4d1986243
 SHA256: fd2889aa6aae9c35561120fee75878a6031e144976b003b75b69afdc5b7c4b84
 
 Package: omakub-nvim
-Version: 1:0.1.0+noble
+Version: 1:0.1.1+noble
 Architecture: all
 Source: omakasui-nvim
 Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Installed-Size: 121943
-Depends: git, gum, nvim, xdg-utils
+Installed-Size: 122271
+Depends: gcc | clang, git, gum, libc6-dev, nvim, xdg-utils
 Recommends: curl, unzip
 Section: editors
 Priority: optional
@@ -282,11 +282,11 @@ Homepage: https://github.com/omakasui/omakasui-core
 Description: Neovim setup for Omabuntu, with LazyVim and its plugins
  LazyVim with the Omabuntu config and every plugin already downloaded.
  omakub-setup-nvim copies it into home; from then on the copy is the user's.
-Filename: pool/nvim/v0.1.0/omakub-nvim_0.1.0+noble_all.deb
-Size: 76185698
-MD5sum: fd3d992156ac156ea45ec8db5410a701
-SHA1: f02bc5488532e42c810806969b35fcaa00da00cb
-SHA256: e1599f8580b1c9517103eca5443e6456e377efae861b4a3b86985a6292cce1c7
+Filename: pool/nvim/v0.1.1/omakub-nvim_0.1.1+noble_all.deb
+Size: 76520154
+MD5sum: a3416956edba41f616eb91b788e2d041
+SHA1: 1e64e2b66e3f1f39f59a89948b6c6d2b4cd64273
+SHA256: 3ed4eef9c677c0e5a967cd1182fb11978be64b93ef178e7c6d9b543e04ffe1df
 
 Package: omakub-plymouth
 Version: 0.1.0+noble

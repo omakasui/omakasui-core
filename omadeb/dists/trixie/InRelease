@@ -5,7 +5,7 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: trixie
 Components: main
-Date: Thu, 24 Dec 2026 15:40:50 +0000
+Date: Thu, 31 Dec 2026 07:46:02 +0000
 Label: Omadeb
 Origin: Omakasui
 Suite: trixie
@@ -18,8 +18,8 @@ SHA256:
  ac913515b0b8bcb17840bae8c8c1e847d8509cd0f6d984307875305601f984c6             4584 main/binary-arm64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQQsMt+s59QvVUAxZknlP1HLTV4G3wUCay09AgAKCRDlP1HLTV4G
-36D6AQC7Q0mXWB/QEjzGHbTIn74XZaRFbMfh+65uwgB2itowrgD+Op4Bwa900ehn
-oVIbYLdAHRfSvYUw3upFkMSseedg1w4=
-=nFCo
+iHUEARYKAB0WIQQsMt+s59QvVUAxZknlP1HLTV4G3wUCazYIOgAKCRDlP1HLTV4G
+31gWAQDxbX7ovyksh8HtUJJSNzKZKT50c251Wa84ITrnObxrDwEA2Y/sO+WQFLk6
++rQmsMjEauUISuNBIc0/AKYipSYmYAQ=
+=JX3A
 -----END PGP SIGNATURE-----
