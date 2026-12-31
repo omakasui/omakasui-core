@@ -14,8 +14,10 @@ Homepage: https://github.com/omakasui/omakasui-core
 
 Package: omakub-nvim
 Architecture: all
-Depends: git,
+Depends: gcc | clang,
+         git,
          gum,
+         libc6-dev,
          nvim,
          xdg-utils,
          ${misc:Depends}
@@ -26,8 +28,10 @@ Description: Neovim setup for Omabuntu, with LazyVim and its plugins
 
 Package: omadeb-nvim
 Architecture: all
-Depends: git,
+Depends: gcc | clang,
+         git,
          gum,
+         libc6-dev,
          nvim,
          xdg-utils,
          ${misc:Depends}

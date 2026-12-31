@@ -4,6 +4,8 @@
 
 `<product>-setup-nvim` copies config and plugins into home. From then on the copy is the user's, updates included.
 
+The tree-sitter parsers are the exception: LazyVim downloads and compiles them at the first start, so the packages depend on a C compiler.
+
 It is the only configuration with a package of its own ([PRINCIPLES.md](../../PRINCIPLES.md)): the plugins are downloaded while building.
 
 ## Layout

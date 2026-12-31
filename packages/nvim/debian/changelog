@@ -1,3 +1,10 @@
+omakasui-nvim (1:0.1.1) unstable; urgency=medium
+
+  * Depend on a C compiler: LazyVim builds the tree-sitter parsers with it at
+    the first start, and the products no longer install one by themselves.
+
+ -- Luca Pattocchio <omakasui@lucapattocchio.dev>  Thu, 31 Dec 2026 03:00:00 +0100
+
 omakasui-nvim (1:0.1.0) unstable; urgency=medium
 
   * One package per product: omakub-nvim and omadeb-nvim carry the config and

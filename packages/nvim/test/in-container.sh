@@ -30,6 +30,10 @@ removable() {
   grep -q "^Remv $1 " <<<"$plan"
 }
 
+compiles_parsers() {
+  echo '#include <stdlib.h>' | cc -x c -shared -fPIC -o /tmp/parser.so -
+}
+
 sets_up_home() {
   "$PRODUCT-setup-nvim" --yes >/dev/null
 }
@@ -77,6 +81,8 @@ case "${1:-}" in
 
     apt-get install -y -qq --no-install-recommends "/debs/${package}_"*.deb >/dev/null 2>&1
     check "updates from $published" test "$(installed_version "$package")" != "$published"
+
+    check "can compile the tree-sitter parsers" compiles_parsers
 
     if [[ -n $(installed_version omakasui-nvim) ]]; then
       check "omakasui-nvim can go" removable omakasui-nvim
