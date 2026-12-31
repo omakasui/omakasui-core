@@ -5,7 +5,7 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: noble-dev
 Components: main
-Date: Thu, 31 Dec 2026 07:46:02 +0000
+Date: Thu, 31 Dec 2026 07:51:32 +0000
 Label: Omabuntu
 Origin: Omakasui
 Suite: noble-dev
@@ -18,8 +18,8 @@ SHA256:
  c818d0b88e5112d4c4efc7e1ef0afdf94e20e1d255ea09ddb3420d3a8a7a1ecf             4628 main/binary-arm64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQQsMt+s59QvVUAxZknlP1HLTV4G3wUCazYIOgAKCRDlP1HLTV4G
-3//dAP9+Lu1uOch9jipz1IhlojYdndv7duO7VI3yqIFpNBGEpwD/SYhWCEH4QVjm
-1ZZqmHTtIKz+5raH5V5qVsGQgu/YiwU=
-=B5rV
+iHUEARYKAB0WIQQsMt+s59QvVUAxZknlP1HLTV4G3wUCazYJhAAKCRDlP1HLTV4G
+37xRAP90BKo1I5xEcVqPTUk0iGSbYxMFolpHJUh1i4WPoWyAlgD9GccsfjZLQU9K
+okT3OQ75IaBetBTrlt7gAhV12k0VrAQ=
+=klu3
 -----END PGP SIGNATURE-----

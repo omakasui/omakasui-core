@@ -5,21 +5,21 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: noble
 Components: main
-Date: Thu, 31 Dec 2026 07:46:02 +0000
+Date: Thu, 31 Dec 2026 07:51:32 +0000
 Label: Omabuntu
 Origin: Omakasui
 Suite: noble
 SHA256:
- 30161876677416b418a2f508bd3f0396c58d1d9ec160e4d72d6fd41f91d609ad            15010 main/binary-amd64/Packages
- 7f6d5460dafe1e5364316c3a2f646eaa7494f08140b3ef2e42e4d897b1b96f9e             4780 main/binary-amd64/Packages.gz
- e0d09242adaaaaed5b44aca5b122230ac017f05d052212968148de022e987c18             4608 main/binary-amd64/Packages.xz
- 30161876677416b418a2f508bd3f0396c58d1d9ec160e4d72d6fd41f91d609ad            15010 main/binary-arm64/Packages
- 7f6d5460dafe1e5364316c3a2f646eaa7494f08140b3ef2e42e4d897b1b96f9e             4780 main/binary-arm64/Packages.gz
- e0d09242adaaaaed5b44aca5b122230ac017f05d052212968148de022e987c18             4608 main/binary-arm64/Packages.xz
+ d0424004d00ae7b64eaba6dda0e7a79439bda69d6178c43ba8dac282eaa6efcf            15034 main/binary-amd64/Packages
+ ec8bd037698ff9eb3b5e358c52d2223e2893ce9bb93581c9cfc8152f7bccbebb             4796 main/binary-amd64/Packages.gz
+ c818d0b88e5112d4c4efc7e1ef0afdf94e20e1d255ea09ddb3420d3a8a7a1ecf             4628 main/binary-amd64/Packages.xz
+ d0424004d00ae7b64eaba6dda0e7a79439bda69d6178c43ba8dac282eaa6efcf            15034 main/binary-arm64/Packages
+ ec8bd037698ff9eb3b5e358c52d2223e2893ce9bb93581c9cfc8152f7bccbebb             4796 main/binary-arm64/Packages.gz
+ c818d0b88e5112d4c4efc7e1ef0afdf94e20e1d255ea09ddb3420d3a8a7a1ecf             4628 main/binary-arm64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQQsMt+s59QvVUAxZknlP1HLTV4G3wUCazYIOgAKCRDlP1HLTV4G
-3wmFAP9vsSOjAm63mD2eJ7jmqo+GZk3FfOtHGeq14B+fq6+OswD/WjZ5gcNjcIbS
-bxSk3PXt6vsksLSEh0fe+ECjc51NIgs=
-=arTb
+iHUEARYKAB0WIQQsMt+s59QvVUAxZknlP1HLTV4G3wUCazYJhAAKCRDlP1HLTV4G
+3yDSAP90pXrjm/i3cir0B3JvQsIA+1pmD32BjFIiVI8ZcUkcjwD/c5EOaQUjBy5y
+s39394Y3R9EpfDqgFBnFNC+9IuRM2AE=
+=K5tL
 -----END PGP SIGNATURE-----

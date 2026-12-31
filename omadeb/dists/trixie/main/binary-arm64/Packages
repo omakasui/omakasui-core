@@ -161,12 +161,12 @@ SHA1: f04f12f46ea8d8b748613361e23f7245973b07cf
 SHA256: 8a7b2f00948b39fe4963dd90619c9ead316d44f355fcf3a7f185594c5a56aa27
 
 Package: omadeb-nvim
-Version: 1:0.1.0+trixie
+Version: 1:0.1.1+trixie
 Architecture: all
 Source: omakasui-nvim
 Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
-Installed-Size: 121945
-Depends: git, gum, nvim, xdg-utils
+Installed-Size: 122208
+Depends: gcc | clang, git, gum, libc6-dev, nvim, xdg-utils
 Recommends: curl, unzip
 Section: editors
 Priority: optional
@@ -174,11 +174,11 @@ Homepage: https://github.com/omakasui/omakasui-core
 Description: Neovim setup for Omadeb, with LazyVim and its plugins
  LazyVim with the Omadeb config and every plugin already downloaded.
  omadeb-setup-nvim copies it into home; from then on the copy is the user's.
-Filename: pool/nvim/v0.1.0/omadeb-nvim_0.1.0+trixie_all.deb
-Size: 76134168
-MD5sum: 2c98cf034269c8d73c32ed8c0d2d202a
-SHA1: 19b8a936af62c837e321b20ffed1d25bea935f05
-SHA256: beacf47ee9322ba978832e383a65ca27ae10cfec603586aca68c09c6ac953ccc
+Filename: pool/nvim/v0.1.1/omadeb-nvim_0.1.1+trixie_all.deb
+Size: 76498360
+MD5sum: 147d6a8d0c566c33d78e2a32b2319d5b
+SHA1: a777e4ff83fca528899a02be651a3e5114188ae2
+SHA256: c5f1931b643054b05cf27362023b98e75293fe776e8c8cf47b93a6ba865923c3
 
 Package: omadeb-plymouth
 Version: 0.1.0+trixie
